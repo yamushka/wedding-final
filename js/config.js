@@ -1,4 +1,4 @@
-/* JOJO & BENNY — practical links live here.
+/* JOJO'S & BENNY — practical links live here.
    The same URLs are on the links in festival.html, so the page
    still works if JavaScript is off. Change both together. */
 
