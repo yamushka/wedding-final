@@ -20,9 +20,31 @@
       document.body.classList.add("is-leaving");
       window.setTimeout(function () {
         window.location.href = link.href;
-      }, 680);
+      }, 560);
     });
   });
+
+  var links = document.querySelectorAll(".jumps a");
+  if (links.length && "IntersectionObserver" in window) {
+    var mark = function (id) {
+      links.forEach(function (link) {
+        if (link.getAttribute("href") === "#" + id) link.setAttribute("aria-current", "true");
+        else link.removeAttribute("aria-current");
+      });
+    };
+    var watcher = new IntersectionObserver(
+      function (entries) {
+        entries.forEach(function (entry) {
+          if (entry.isIntersecting) mark(entry.target.id);
+        });
+      },
+      { rootMargin: "-40% 0px -50% 0px" }
+    );
+    links.forEach(function (link) {
+      var section = document.querySelector(link.getAttribute("href"));
+      if (section) watcher.observe(section);
+    });
+  }
 
   var festival = window.FESTIVAL;
   if (!festival) return;
@@ -38,16 +60,13 @@
     var value = accounts[el.getAttribute("data-account")];
     if (!value) return;
     el.textContent = value;
-    el.hidden = false;
   });
 
-  var section = document.querySelector("[data-lineup-section]");
   var list = document.querySelector("[data-lineup]");
   var empty = document.querySelector("[data-lineup-empty]");
   var acts = festival.lineup || [];
 
-  if (section && list && acts.length) {
-    section.hidden = false;
+  if (list && acts.length) {
     if (empty) empty.hidden = true;
     list.innerHTML = acts
       .map(function (act) {
