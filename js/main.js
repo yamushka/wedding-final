@@ -38,6 +38,7 @@
       "count-days": "dagen",
       "count-hours": "uur",
       "count-mins": "min",
+      "count-secs": "sec",
     },
     pl: {
       lang: "Język",
@@ -75,6 +76,7 @@
       "count-days": "dni",
       "count-hours": "godz.",
       "count-mins": "min",
+      "count-secs": "sek.",
     },
   };
 
@@ -218,13 +220,14 @@
     );
   }
 
-  function calendarHref() {
+  function calendarBody() {
     var end = new Date(EVENT.getTime() + 10.5 * 60 * 60 * 1000);
-    var body = [
+    return [
       "BEGIN:VCALENDAR",
       "VERSION:2.0",
       "PRODID:-//JOJO'S & BENNY//Festival//NL",
       "CALSCALE:GREGORIAN",
+      "METHOD:PUBLISH",
       "BEGIN:VEVENT",
       "UID:jojo-benny-20270828@wedding-final",
       "DTSTAMP:" + icsStamp(new Date()),
@@ -233,15 +236,37 @@
       "SUMMARY:JOJO'S & BENNY",
       "LOCATION:Pottemaecker\\, Loweg 2\\, 8377 Meetkerke",
       "DESCRIPTION:Elk apart\\, samen één feest. Welkom vanaf 15:30.",
+      "STATUS:CONFIRMED",
       "END:VEVENT",
       "END:VCALENDAR",
     ].join("\r\n");
-    return "data:text/calendar;charset=utf-8," + encodeURIComponent(body);
   }
 
+  var calendarFile = "jojo-benny.ics";
   document.querySelectorAll("[data-calendar]").forEach(function (link) {
-    link.setAttribute("href", calendarHref());
-    link.setAttribute("download", "jojo-benny.ics");
+    link.setAttribute("href", calendarFile);
+    link.removeAttribute("download");
+    link.addEventListener("click", function (event) {
+      var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
+      if (!mobile) {
+        event.preventDefault();
+        var blob = new Blob([calendarBody()], {
+          type: "text/calendar;charset=utf-8",
+        });
+        var url = URL.createObjectURL(blob);
+        var temp = document.createElement("a");
+        temp.href = url;
+        temp.download = calendarFile;
+        document.body.appendChild(temp);
+        temp.click();
+        temp.remove();
+        window.setTimeout(function () {
+          URL.revokeObjectURL(url);
+        }, 1000);
+        return;
+      }
+      // Mobile: open the real .ics file so the phone calendar can import it.
+    });
   });
 
   function paintCountdown() {
@@ -256,6 +281,7 @@
       var days = Math.floor(diff / 86400000);
       var hours = Math.floor((diff % 86400000) / 3600000);
       var mins = Math.floor((diff % 3600000) / 60000);
+      var secs = Math.floor((diff % 60000) / 1000);
       text =
         days +
         " " +
@@ -267,7 +293,11 @@
         " · " +
         mins +
         " " +
-        t("count-mins");
+        t("count-mins") +
+        " · " +
+        secs +
+        " " +
+        t("count-secs");
     }
     nodes.forEach(function (el) {
       el.textContent = text;
@@ -275,7 +305,10 @@
   }
 
   paintCountdown();
-  window.setInterval(paintCountdown, 30000);
+  window.setInterval(paintCountdown, 1000);
+  document.addEventListener("visibilitychange", function () {
+    if (!document.hidden) paintCountdown();
+  });
 
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {

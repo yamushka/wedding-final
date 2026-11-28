@@ -731,11 +731,15 @@ html.is-arriving .wash {
 
 .reel-hint,
 .reel-count {
+  margin: 0;
+  max-width: 18em;
   font-size: 0.78rem;
   font-weight: 700;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.08em;
+  line-height: 1.35;
   text-transform: uppercase;
   color: rgba(243, 239, 230, 0.48);
+  overflow-wrap: anywhere;
 }
 
 .stamps.mix {
@@ -1144,13 +1148,29 @@ html.is-arriving .wash {
   }
 
   .reel {
-    grid-template-columns: minmax(0, 42vw) minmax(0, 1fr);
-    margin: 0.2rem 0.85rem;
-    gap: 0.85rem;
+    grid-template-columns: 1fr;
+    margin: 0.35rem 0.85rem 0.55rem;
+    gap: 0.75rem;
+    align-items: start;
   }
 
   .reel-stage {
+    width: min(58vw, 13.5rem);
+  }
+
+  .reel-meta {
+    min-width: 0;
     width: 100%;
+  }
+
+  .reel-label {
+    font-size: clamp(1.7rem, 9vw, 2.35rem);
+  }
+
+  .reel-hint,
+  .reel-count {
+    max-width: none;
+    letter-spacing: 0.06em;
   }
 
   .stamps.mix {
