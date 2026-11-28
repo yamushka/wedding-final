@@ -34,6 +34,7 @@
       "reel-label": "Photobooth",
       "reel-hint": "Tik voor de volgende foto",
       "reel-btn": "Volgende fotostrook",
+      "count-label": "Nog",
       "count-done": "Het feest is begonnen.",
       "count-days": "dagen",
       "count-hours": "uur",
@@ -72,6 +73,7 @@
       "reel-label": "Photobooth",
       "reel-hint": "Dotknij, by zobaczyć kolejne zdjęcie",
       "reel-btn": "Kolejny kadr",
+      "count-label": "Jeszcze",
       "count-done": "Impreza się zaczęła.",
       "count-days": "dni",
       "count-hours": "godz.",
@@ -269,38 +271,41 @@
     });
   });
 
+  function tick(value, label) {
+    return (
+      '<span class="tick"><strong>' +
+      value +
+      "</strong><small>" +
+      label +
+      "</small></span>"
+    );
+  }
+
   function paintCountdown() {
     var nodes = document.querySelectorAll("[data-countdown]");
     if (!nodes.length) return;
     var now = Date.now();
     var diff = EVENT.getTime() - now;
-    var text;
+    var html;
     if (diff <= 0) {
-      text = t("count-done");
+      html = '<p class="clock-done">' + t("count-done") + "</p>";
     } else {
       var days = Math.floor(diff / 86400000);
       var hours = Math.floor((diff % 86400000) / 3600000);
       var mins = Math.floor((diff % 3600000) / 60000);
       var secs = Math.floor((diff % 60000) / 1000);
-      text =
-        days +
-        " " +
-        t("count-days") +
-        " · " +
-        hours +
-        " " +
-        t("count-hours") +
-        " · " +
-        mins +
-        " " +
-        t("count-mins") +
-        " · " +
-        secs +
-        " " +
-        t("count-secs");
+      html =
+        '<p class="clock-label">' +
+        t("count-label") +
+        '</p><div class="clock-row">' +
+        tick(days, t("count-days")) +
+        tick(hours, t("count-hours")) +
+        tick(mins, t("count-mins")) +
+        tick(secs, t("count-secs")) +
+        "</div>";
     }
     nodes.forEach(function (el) {
-      el.textContent = text;
+      el.innerHTML = html;
     });
   }
 
