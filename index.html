@@ -21,11 +21,15 @@
   </head>
   <body class="enter">
     <div class="wash" aria-hidden="true"></div>
-    <a class="skip" href="#binnen">Naar de ingang</a>
+    <a class="skip" href="#binnen" data-i18n="skip-in">Naar de ingang</a>
 
     <main class="ticket">
       <header class="ticket-top">
-        <p class="kicker">Ticket 1</p>
+        <p class="kicker"><span data-i18n="ticket">Ticket</span> 1</p>
+        <div class="langs" role="group" data-i18n-label="lang" aria-label="Taal">
+          <button type="button" data-lang="nl" aria-pressed="true">NL</button>
+          <button type="button" data-lang="pl">PL</button>
+        </div>
       </header>
       <h1>Welcome to our wedding party!</h1>
       <div class="ticket-body">
@@ -33,29 +37,30 @@
           <div class="print">
             <img
               class="together"
-              src="assets/web/strip.jpg"
-              srcset="assets/web/strip-sm.jpg 640w, assets/web/strip.jpg 1000w"
+              src="assets/web/strip.jpg?v=2"
+              srcset="assets/web/strip-sm.jpg?v=2 640w, assets/web/strip.jpg?v=2 1000w"
               sizes="(max-width: 800px) 100vw, 160px"
               width="1000"
               height="3006"
               alt="Fotostrip van Johanna, Joanna, Liesbeth en Kenny."
+              data-i18n-alt="strip"
             />
           </div>
           <div class="code" aria-hidden="true"><span class="bars"></span></div>
         </div>
         <div class="note">
-          <p>In 2027 vieren wij de liefde én het leven!</p>
+          <p data-i18n="letter">In 2027 vieren wij de liefde én het leven!</p>
           <p class="split">
-            <span>Elk apart</span>
+            <span>Elk apart,</span>
             <span>samen één feest</span>
           </p>
-          <p>Jullie aanwezigheid betekent de wereld voor ons.</p>
+          <p data-i18n="presence">Jullie aanwezigheid betekent de wereld voor ons.</p>
           <p class="sign">
-            Alle liefs,
+            <span class="love" data-i18n="love">Alle liefs,</span>
             <span>Johanna &amp; Joanna</span>
             <span>Liesbeth &amp; Kenny</span>
           </p>
-          <a class="stub" id="binnen" href="festival.html" data-enter>Kom binnen</a>
+          <a class="stub" id="binnen" href="festival.html" data-enter data-i18n="enter">Kom binnen</a>
         </div>
       </div>
     </main>

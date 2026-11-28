@@ -32,17 +32,23 @@
   </head>
   <body class="fest">
     <div class="wash" aria-hidden="true"></div>
-    <a class="skip" href="#praktisch">Naar de inhoud</a>
+    <a class="skip" href="#praktisch" data-i18n="skip">Naar de inhoud</a>
 
     <header class="top">
       <a class="mark" href="index.html">Jojo &amp; Benny</a>
-      <p class="held">28.08.2027</p>
+      <div class="top-side">
+        <div class="langs" role="group" data-i18n-label="lang" aria-label="Taal">
+          <button type="button" data-lang="nl" aria-pressed="true">NL</button>
+          <button type="button" data-lang="pl">PL</button>
+        </div>
+        <p class="held">28.08.2027</p>
+      </div>
     </header>
 
     <main>
       <section id="praktisch" class="pass sheet">
         <header class="ticket-top">
-          <p class="kicker">Ticket 2</p>
+          <p class="kicker"><span data-i18n="ticket">Ticket</span> 2</p>
         </header>
         <h2>Practicalities</h2>
         <div class="pass-body">
@@ -59,19 +65,20 @@
           <div class="note">
             <dl class="facts">
               <div class="day">
-                <dt>Datum</dt>
-                <dd>Zaterdag 28.08.2027</dd>
+                <dt data-i18n="date-label">Datum</dt>
+                <dd data-i18n="date">Zaterdag 28.08.2027</dd>
               </div>
               <div>
-                <dt>Tijdstip</dt>
-                <dd>Welkom vanaf 15:30 uur</dd>
+                <dt data-i18n="time-label">Tijdstip</dt>
+                <dd data-i18n="time">Welkom vanaf 15:30 uur</dd>
               </div>
               <div>
-                <dt>Locatie</dt>
+                <dt data-i18n="place-label">Locatie</dt>
                 <dd>
                   Pottemaecker, Loweg 2, 8377 Meetkerke
                   <a
                     id="route-link"
+                    data-i18n="route"
                     href="https://www.google.com/maps/search/?api=1&amp;query=Pottemaecker%2C%20Loweg%202%2C%208377%20Meetkerke"
                     >Routebeschrijving</a
                   >
@@ -86,47 +93,51 @@
         </div>
       </section>
 
+      <div class="bridge" aria-hidden="true"></div>
+
       <section id="programma" class="pass flip" data-lineup-section>
         <header class="ticket-top">
-          <p class="kicker">Ticket 3</p>
+          <p class="kicker"><span data-i18n="ticket">Ticket</span> 3</p>
         </header>
         <h2>Line-up</h2>
         <div class="pass-body">
           <div class="stub-side">
             <div class="stamps">
-              <img class="face" src="assets/web/jojos.jpg" width="1400" height="1836" alt="Johanna en Joanna." loading="lazy" />
-              <img class="face" src="assets/web/jojos-2.jpg" width="1100" height="1359" alt="Johanna en Joanna." loading="lazy" />
-              <img class="face" src="assets/web/benny.jpg" width="1400" height="1657" alt="Liesbeth en Kenny." loading="lazy" />
-              <img class="face" src="assets/web/benny-2.jpg" width="1100" height="1399" alt="Liesbeth en Kenny." loading="lazy" />
+              <img class="face" src="assets/web/jojos-a.jpg" width="883" height="1100" alt="Johanna en Joanna." loading="lazy" />
+              <img class="face" src="assets/web/jojos-c.jpg" width="871" height="1100" alt="Johanna en Joanna." loading="lazy" />
+              <img class="face" src="assets/web/benny-a.jpg" width="929" height="1100" alt="Liesbeth en Kenny." loading="lazy" />
+              <img class="face" src="assets/web/benny-b.jpg" width="856" height="1100" alt="Liesbeth en Kenny." loading="lazy" />
             </div>
             <div class="code" aria-hidden="true"><span class="bars alt"></span></div>
           </div>
           <div class="perf" aria-hidden="true"></div>
           <div class="note">
-            <p class="soon" data-lineup-empty>De uren volgen.</p>
+            <p class="soon" data-lineup-empty data-i18n="soon">De uren volgen.</p>
             <div class="acts" data-lineup></div>
           </div>
         </div>
       </section>
 
+      <div class="bridge" aria-hidden="true"></div>
+
       <section id="cadeau" class="pass sheet">
         <header class="ticket-top">
-          <p class="kicker">Ticket 4</p>
+          <p class="kicker"><span data-i18n="ticket">Ticket</span> 4</p>
         </header>
-        <h2>Cadeautip</h2>
+        <h2 data-i18n="gift-title">Cadeautip</h2>
         <div class="pass-body">
           <div class="stub-side">
             <div class="stamps">
-              <img src="assets/web/johanna.jpg" width="900" height="923" alt="Johanna." />
-              <img src="assets/web/joanna.jpg" width="900" height="895" alt="Joanna." />
-              <img src="assets/web/liesbeth.jpg" width="900" height="887" alt="Liesbeth." />
-              <img src="assets/web/kenny.jpg" width="900" height="877" alt="Kenny." />
+              <img src="assets/web/johanna-2.jpg" width="991" height="1000" alt="Johanna." loading="lazy" />
+              <img src="assets/web/joanna-2.jpg" width="980" height="1000" alt="Joanna." loading="lazy" />
+              <img src="assets/web/liesbeth-2.jpg" width="1000" height="966" alt="Liesbeth." loading="lazy" />
+              <img src="assets/web/kenny-2.jpg" width="987" height="1000" alt="Kenny." loading="lazy" />
             </div>
             <div class="code" aria-hidden="true"><span class="bars alt"></span></div>
           </div>
           <div class="perf" aria-hidden="true"></div>
           <div class="note">
-            <p class="tip">Een centje voor het koppel van wie je de uitnodiging kreeg ;)</p>
+            <p class="tip" data-i18n="gift">Een centje voor het koppel van wie je de uitnodiging kreeg.</p>
             <div class="accounts">
               <article>
                 <h3>Jojo's</h3>
@@ -143,26 +154,28 @@
         </div>
       </section>
 
+      <div class="bridge" aria-hidden="true"></div>
+
       <section id="aanwezig" class="pass sheet flip">
         <header class="ticket-top">
-          <p class="kicker">Ticket 5</p>
+          <p class="kicker"><span data-i18n="ticket">Ticket</span> 5</p>
         </header>
         <h2>Don’t forget to sign up!</h2>
         <div class="pass-body">
           <div class="stub-side">
             <div class="stamps">
-              <img class="face" src="assets/web/benny-3.jpg" width="1100" height="1304" alt="Liesbeth en Kenny." loading="lazy" />
-              <img src="assets/web/joanna.jpg" width="900" height="895" alt="Joanna." loading="lazy" />
-              <img class="face" src="assets/web/jojos.jpg" width="1400" height="1836" alt="Johanna en Joanna." loading="lazy" />
-              <img src="assets/web/kenny.jpg" width="900" height="877" alt="Kenny." loading="lazy" />
-              <img class="face" src="assets/web/benny-2.jpg" width="1100" height="1399" alt="Liesbeth en Kenny." loading="lazy" />
-              <img class="face" src="assets/web/jojos-2.jpg" width="1100" height="1359" alt="Johanna en Joanna." loading="lazy" />
+              <img class="face" src="assets/web/jojos-b.jpg" width="869" height="1100" alt="Johanna en Joanna." loading="lazy" />
+              <img class="face" src="assets/web/benny-c.jpg" width="860" height="1100" alt="Liesbeth en Kenny." loading="lazy" />
+              <img src="assets/web/johanna-3.jpg" width="997" height="1000" alt="Johanna." loading="lazy" />
+              <img src="assets/web/joanna-3.jpg" width="977" height="1000" alt="Joanna." loading="lazy" />
+              <img src="assets/web/liesbeth-3.jpg" width="1000" height="994" alt="Liesbeth." loading="lazy" />
+              <img src="assets/web/kenny-3.jpg" width="1000" height="995" alt="Kenny." loading="lazy" />
             </div>
             <div class="code" aria-hidden="true"><span class="bars"></span></div>
           </div>
           <div class="perf" aria-hidden="true"></div>
           <div class="note">
-            <p>
+            <p data-i18n="signup">
               Iedereen die komt vult het formulier apart in. Ook wanneer jullie als koppel
               uitgenodigd zijn, vult elk van jullie de eigen form in.
             </p>
@@ -173,11 +186,35 @@
               target="_blank"
               rel="noopener"
             >
-              Bevestig je aanwezigheid
-              <span class="sr-only">opent in een nieuw tabblad</span>
+              <span data-i18n="confirm">Bevestig je aanwezigheid</span>
+              <span class="sr-only" data-i18n="newtab">opent in een nieuw tabblad</span>
             </a>
           </div>
         </div>
+      </section>
+
+      <div class="bridge" aria-hidden="true"></div>
+
+      <section class="close">
+        <p class="close-line">
+          <span class="close-words">
+            <span>Elk apart,</span>
+            <span>samen één feest</span>
+          </span>
+        </p>
+        <div class="close-frame">
+          <img
+            src="assets/web/close.jpg"
+            width="1000"
+            height="1000"
+            alt="Johanna, Joanna, Liesbeth en Kenny."
+            data-i18n-alt="strip"
+          />
+        </div>
+        <p class="close-names">
+          <span>Johanna &amp; Joanna</span>
+          <span>Liesbeth &amp; Kenny</span>
+        </p>
       </section>
     </main>
 
