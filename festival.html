@@ -66,7 +66,10 @@
             <dl class="facts">
               <div class="day">
                 <dt data-i18n="date-label">Datum</dt>
-                <dd data-i18n="date">Zaterdag 28.08.2027</dd>
+                <dd>
+                  <span data-i18n="date">Zaterdag 28.08.2027</span>
+                  <a class="cal" data-calendar href="#" data-i18n="calendar">Zet in je agenda</a>
+                </dd>
               </div>
               <div>
                 <dt data-i18n="time-label">Tijdstip</dt>
@@ -89,38 +92,61 @@
                 <dd>A touch of festival</dd>
               </div>
             </dl>
+            <p class="clock" data-countdown aria-live="polite"></p>
           </div>
         </div>
       </section>
 
       <div class="bridge" aria-hidden="true"></div>
 
-      <section id="programma" class="pass flip" data-lineup-section>
+      <section id="programma" class="pass poster" data-lineup-section>
         <header class="ticket-top">
           <p class="kicker"><span data-i18n="ticket">Ticket</span> 3</p>
         </header>
         <h2>Line-up</h2>
-        <div class="pass-body">
-          <div class="stub-side">
-            <div class="stamps">
-              <img class="face" src="assets/web/jojos-a.jpg" width="883" height="1100" alt="Johanna en Joanna." loading="lazy" />
-              <img class="face" src="assets/web/jojos-c.jpg" width="871" height="1100" alt="Johanna en Joanna." loading="lazy" />
-              <img class="face" src="assets/web/benny-a.jpg" width="929" height="1100" alt="Liesbeth en Kenny." loading="lazy" />
-              <img class="face" src="assets/web/benny-b.jpg" width="856" height="1100" alt="Liesbeth en Kenny." loading="lazy" />
-            </div>
-            <div class="code" aria-hidden="true"><span class="bars alt"></span></div>
+        <div class="poster-board">
+          <div class="poster-art" aria-hidden="true">
+            <img class="face" src="assets/web/jojos-a.jpg" width="883" height="1100" alt="" loading="lazy" />
+            <img class="face" src="assets/web/benny-a.jpg" width="929" height="1100" alt="" loading="lazy" />
+            <img class="face" src="assets/web/jojos-c.jpg" width="871" height="1100" alt="" loading="lazy" />
+            <img class="face" src="assets/web/benny-b.jpg" width="856" height="1100" alt="" loading="lazy" />
           </div>
-          <div class="perf" aria-hidden="true"></div>
-          <div class="note">
+          <div class="poster-type">
             <p class="soon" data-lineup-empty data-i18n="soon">De uren volgen.</p>
             <div class="acts" data-lineup></div>
+            <div class="code" aria-hidden="true"><span class="bars alt"></span></div>
           </div>
         </div>
       </section>
 
       <div class="bridge" aria-hidden="true"></div>
 
-      <section id="cadeau" class="pass sheet">
+      <section
+        class="reel"
+        data-reel
+        aria-label="Photobooth"
+        data-i18n-label="reel"
+      >
+        <button type="button" class="reel-stage" data-reel-btn data-i18n-label="reel-btn" aria-label="Volgende fotostrook">
+          <img
+            src="assets/web/reel-01.jpg"
+            width="877"
+            height="900"
+            alt=""
+            data-reel-frame
+          />
+          <span class="reel-mark" aria-hidden="true"></span>
+        </button>
+        <div class="reel-meta">
+          <p class="reel-label" data-i18n="reel-label">Photobooth</p>
+          <p class="reel-hint" data-i18n="reel-hint">Tik voor de volgende foto</p>
+          <p class="reel-count" aria-hidden="true"><span data-reel-n>1</span>/<span data-reel-total>27</span></p>
+        </div>
+      </section>
+
+      <div class="bridge" aria-hidden="true"></div>
+
+      <section id="cadeau" class="pass sheet gift-pass">
         <header class="ticket-top">
           <p class="kicker"><span data-i18n="ticket">Ticket</span> 4</p>
         </header>
@@ -143,11 +169,13 @@
                 <h3>Jojo's</h3>
                 <p>Johanna &amp; Joanna</p>
                 <p class="iban" data-account="jojos">BE00 0000 0000 0000</p>
+                <button type="button" class="copy" data-copy="jojos" data-i18n="copy">Kopieer IBAN</button>
               </article>
               <article>
                 <h3>Benny</h3>
                 <p>Liesbeth &amp; Kenny</p>
                 <p class="iban" data-account="benny">BE00 0000 0000 0000</p>
+                <button type="button" class="copy" data-copy="benny" data-i18n="copy">Kopieer IBAN</button>
               </article>
             </div>
           </div>
@@ -156,14 +184,14 @@
 
       <div class="bridge" aria-hidden="true"></div>
 
-      <section id="aanwezig" class="pass sheet flip">
+      <section id="aanwezig" class="pass sheet flip signup">
         <header class="ticket-top">
           <p class="kicker"><span data-i18n="ticket">Ticket</span> 5</p>
         </header>
         <h2>Don’t forget to sign up!</h2>
         <div class="pass-body">
           <div class="stub-side">
-            <div class="stamps">
+            <div class="stamps mix">
               <img class="face" src="assets/web/jojos-b.jpg" width="869" height="1100" alt="Johanna en Joanna." loading="lazy" />
               <img class="face" src="assets/web/benny-c.jpg" width="860" height="1100" alt="Liesbeth en Kenny." loading="lazy" />
               <img src="assets/web/johanna-3.jpg" width="997" height="1000" alt="Johanna." loading="lazy" />
@@ -211,10 +239,14 @@
             data-i18n-alt="strip"
           />
         </div>
-        <p class="close-names">
-          <span>Johanna &amp; Joanna</span>
-          <span>Liesbeth &amp; Kenny</span>
-        </p>
+        <div class="close-side">
+          <p class="close-names">
+            <span>Johanna &amp; Joanna</span>
+            <span>Liesbeth &amp; Kenny</span>
+          </p>
+          <p class="clock close-clock" data-countdown aria-live="polite"></p>
+          <a class="cal" data-calendar href="#" data-i18n="calendar">Zet in je agenda</a>
+        </div>
       </section>
     </main>
 

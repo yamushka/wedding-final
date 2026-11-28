@@ -1,4 +1,6 @@
 (function () {
+  document.documentElement.classList.add("js");
+
   var STR = {
     nl: {
       lang: "Taal",
@@ -23,6 +25,19 @@
       confirm: "Bevestig je aanwezigheid",
       newtab: "opent in een nieuw tabblad",
       strip: "Fotostrip van Johanna, Joanna, Liesbeth en Kenny.",
+      booth: "Fotostrip: druk om het volgende frame te bekijken",
+      "booth-hint": "Druk op de strip",
+      calendar: "Zet in je agenda",
+      copy: "Kopieer IBAN",
+      copied: "Gekopieerd",
+      reel: "Photobooth",
+      "reel-label": "Photobooth",
+      "reel-hint": "Tik voor de volgende foto",
+      "reel-btn": "Volgende fotostrook",
+      "count-done": "Het feest is begonnen.",
+      "count-days": "dagen",
+      "count-hours": "uur",
+      "count-mins": "min",
     },
     pl: {
       lang: "Język",
@@ -47,8 +62,25 @@
       confirm: "Potwierdź obecność",
       newtab: "otwiera się w nowej karcie",
       strip: "Fotopasek Johanny, Joanny, Liesbeth i Kenny'ego.",
+      booth: "Fotopasek: naciśnij, by zobaczyć kolejną klatkę",
+      "booth-hint": "Naciśnij pasek",
+      calendar: "Dodaj do kalendarza",
+      copy: "Kopiuj IBAN",
+      copied: "Skopiowano",
+      reel: "Photobooth",
+      "reel-label": "Photobooth",
+      "reel-hint": "Dotknij, by zobaczyć kolejne zdjęcie",
+      "reel-btn": "Kolejny kadr",
+      "count-done": "Impreza się zaczęła.",
+      "count-days": "dni",
+      "count-hours": "godz.",
+      "count-mins": "min",
     },
   };
+
+  var lang = "nl";
+  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var EVENT = new Date("2027-08-28T15:30:00+02:00");
 
   function currentLang() {
     var query = new URLSearchParams(window.location.search).get("lang");
@@ -65,9 +97,14 @@
     }
   }
 
+  function t(key) {
+    return (STR[lang] || STR.nl)[key] || STR.nl[key] || "";
+  }
+
   function applyLang(code) {
-    var dict = STR[code] || STR.nl;
-    document.documentElement.lang = code === "pl" ? "pl" : "nl";
+    lang = code === "pl" ? "pl" : "nl";
+    var dict = STR[lang];
+    document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
       var value = dict[el.getAttribute("data-i18n")];
       if (value != null) el.textContent = value;
@@ -81,15 +118,19 @@
       if (value != null) el.setAttribute("aria-label", value);
     });
     document.querySelectorAll("[data-lang]").forEach(function (btn) {
-      btn.setAttribute("aria-pressed", btn.getAttribute("data-lang") === code ? "true" : "false");
+      btn.setAttribute(
+        "aria-pressed",
+        btn.getAttribute("data-lang") === lang ? "true" : "false"
+      );
     });
-    var q = code === "pl" ? "?lang=pl" : "";
+    var q = lang === "pl" ? "?lang=pl" : "";
     document.querySelectorAll("[data-enter]").forEach(function (link) {
       link.setAttribute("href", "festival.html" + q);
     });
     document.querySelectorAll("a.mark").forEach(function (link) {
       link.setAttribute("href", "index.html" + q);
     });
+    paintCountdown();
   }
 
   applyLang(currentLang());
@@ -103,8 +144,6 @@
       applyLang(code);
     });
   });
-
-  var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
 
   document.querySelectorAll("[data-enter]").forEach(function (link) {
     link.addEventListener("click", function (event) {
@@ -129,25 +168,154 @@
     });
   });
 
-  var links = document.querySelectorAll(".jumps a");
-  if (links.length && "IntersectionObserver" in window) {
-    var mark = function (id) {
-      links.forEach(function (link) {
-        if (link.getAttribute("href") === "#" + id) link.setAttribute("aria-current", "true");
-        else link.removeAttribute("aria-current");
-      });
-    };
+  document.querySelectorAll("[data-booth]").forEach(function (booth) {
+    booth.addEventListener("click", function () {
+      var frame = (Number(booth.getAttribute("data-frame")) + 1) % 3;
+      booth.setAttribute("data-frame", String(frame));
+    });
+  });
+
+  var reelFrames = [];
+  for (var r = 1; r <= 27; r += 1) {
+    reelFrames.push("assets/web/reel-" + String(r).padStart(2, "0") + ".jpg");
+  }
+  document.querySelectorAll("[data-reel]").forEach(function (reel) {
+    var img = reel.querySelector("[data-reel-frame]");
+    var num = reel.querySelector("[data-reel-n]");
+    var total = reel.querySelector("[data-reel-total]");
+    var mark = reel.querySelector(".reel-mark");
+    var btn = reel.querySelector("[data-reel-btn]");
+    var i = 0;
+    if (!img || !btn) return;
+    if (total) total.textContent = String(reelFrames.length);
+    if (num) num.textContent = "1";
+    btn.addEventListener("click", function () {
+      i = (i + 1) % reelFrames.length;
+      img.src = reelFrames[i];
+      if (num) num.textContent = String(i + 1);
+      if (mark) mark.style.transform = "scaleX(" + (i + 1) / reelFrames.length + ")";
+      if (!reduce) {
+        img.classList.remove("is-print");
+        void img.offsetWidth;
+        img.classList.add("is-print");
+      }
+    });
+  });
+
+  function icsStamp(date) {
+    function pad(n) {
+      return String(n).padStart(2, "0");
+    }
+    return (
+      date.getUTCFullYear() +
+      pad(date.getUTCMonth() + 1) +
+      pad(date.getUTCDate()) +
+      "T" +
+      pad(date.getUTCHours()) +
+      pad(date.getUTCMinutes()) +
+      pad(date.getUTCSeconds()) +
+      "Z"
+    );
+  }
+
+  function calendarHref() {
+    var end = new Date(EVENT.getTime() + 10.5 * 60 * 60 * 1000);
+    var body = [
+      "BEGIN:VCALENDAR",
+      "VERSION:2.0",
+      "PRODID:-//JOJO & BENNY//Festival//NL",
+      "CALSCALE:GREGORIAN",
+      "BEGIN:VEVENT",
+      "UID:jojo-benny-20270828@wedding-final",
+      "DTSTAMP:" + icsStamp(new Date()),
+      "DTSTART:" + icsStamp(EVENT),
+      "DTEND:" + icsStamp(end),
+      "SUMMARY:JOJO & BENNY",
+      "LOCATION:Pottemaecker\\, Loweg 2\\, 8377 Meetkerke",
+      "DESCRIPTION:Elk apart\\, samen één feest. Welkom vanaf 15:30.",
+      "END:VEVENT",
+      "END:VCALENDAR",
+    ].join("\r\n");
+    return "data:text/calendar;charset=utf-8," + encodeURIComponent(body);
+  }
+
+  document.querySelectorAll("[data-calendar]").forEach(function (link) {
+    link.setAttribute("href", calendarHref());
+    link.setAttribute("download", "jojo-benny.ics");
+  });
+
+  function paintCountdown() {
+    var nodes = document.querySelectorAll("[data-countdown]");
+    if (!nodes.length) return;
+    var now = Date.now();
+    var diff = EVENT.getTime() - now;
+    var text;
+    if (diff <= 0) {
+      text = t("count-done");
+    } else {
+      var days = Math.floor(diff / 86400000);
+      var hours = Math.floor((diff % 86400000) / 3600000);
+      var mins = Math.floor((diff % 3600000) / 60000);
+      text =
+        days +
+        " " +
+        t("count-days") +
+        " · " +
+        hours +
+        " " +
+        t("count-hours") +
+        " · " +
+        mins +
+        " " +
+        t("count-mins");
+    }
+    nodes.forEach(function (el) {
+      el.textContent = text;
+    });
+  }
+
+  paintCountdown();
+  window.setInterval(paintCountdown, 30000);
+
+  document.querySelectorAll("[data-copy]").forEach(function (btn) {
+    btn.addEventListener("click", function () {
+      var key = btn.getAttribute("data-copy");
+      var target = document.querySelector('[data-account="' + key + '"]');
+      var value = target ? target.textContent.trim() : "";
+      if (!value) return;
+      var done = function () {
+        btn.textContent = t("copied");
+        window.setTimeout(function () {
+          btn.textContent = t("copy");
+        }, 1600);
+      };
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(value).then(done).catch(function () {
+          done();
+        });
+      } else {
+        done();
+      }
+    });
+  });
+
+  if (!reduce && "IntersectionObserver" in window) {
+    document.querySelectorAll(".stamps, .poster-art, .reel, .close-frame").forEach(function (el) {
+      el.classList.add("is-waiting");
+    });
     var watcher = new IntersectionObserver(
       function (entries) {
         entries.forEach(function (entry) {
-          if (entry.isIntersecting) mark(entry.target.id);
+          if (!entry.isIntersecting) return;
+          entry.target.classList.add("is-in");
+          entry.target.classList.remove("is-waiting");
+          watcher.unobserve(entry.target);
         });
       },
-      { rootMargin: "-40% 0px -50% 0px" }
+      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
     );
-    links.forEach(function (link) {
-      var section = document.querySelector(link.getAttribute("href"));
-      if (section) watcher.observe(section);
+    document.querySelectorAll(".is-waiting").forEach(function (el) {
+      watcher.observe(el);
     });
   }
 

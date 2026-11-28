@@ -34,18 +34,29 @@
       <h1>Welcome to our wedding party!</h1>
       <div class="ticket-body">
         <div class="ticket-photo">
-          <div class="print">
-            <img
-              class="together"
-              src="assets/web/strip.jpg?v=2"
-              srcset="assets/web/strip-sm.jpg?v=2 640w, assets/web/strip.jpg?v=2 1000w"
-              sizes="(max-width: 800px) 100vw, 160px"
-              width="1000"
-              height="3006"
-              alt="Fotostrip van Johanna, Joanna, Liesbeth en Kenny."
-              data-i18n-alt="strip"
-            />
-          </div>
+          <button
+            type="button"
+            class="booth"
+            data-booth
+            data-frame="0"
+            data-i18n-label="booth"
+            aria-label="Fotostrip: druk om het volgende frame te bekijken"
+          >
+            <div class="print">
+              <img
+                class="together"
+                src="assets/web/strip.jpg?v=2"
+                srcset="assets/web/strip-sm.jpg?v=2 640w, assets/web/strip.jpg?v=2 1000w"
+                sizes="(max-width: 800px) 100vw, 160px"
+                width="1000"
+                height="3006"
+                alt="Fotostrip van Johanna, Joanna, Liesbeth en Kenny."
+                data-i18n-alt="strip"
+              />
+              <span class="booth-ring" aria-hidden="true"></span>
+            </div>
+            <span class="booth-hint" data-i18n="booth-hint">Druk op de strip</span>
+          </button>
           <div class="code" aria-hidden="true"><span class="bars"></span></div>
         </div>
         <div class="note">
