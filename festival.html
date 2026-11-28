@@ -1,0 +1,211 @@
+<!DOCTYPE html>
+<html lang="nl">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>JOJO &amp; BENNY — 28 augustus 2027</title>
+    <meta
+      name="description"
+      content="Elk apart, samen één feest. Zaterdag 28 augustus 2027, welkom vanaf 15.30 uur, Pottemaecker in Meetkerke."
+    />
+    <meta name="robots" content="noindex" />
+    <meta name="theme-color" content="#491211" />
+    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Display:wght@600;700&family=Bricolage+Grotesque:opsz,wght@12..96,560;12..96,720;12..96,800&family=Newsreader:ital,opsz,wght@0,6..72,480;1,6..72,450;1,6..72,560&display=swap"
+      rel="stylesheet"
+    />
+    <link rel="stylesheet" href="css/site.css" />
+    <script>
+      try {
+        if (
+          sessionStorage.getItem("jb-enter") === "1" &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches
+        ) {
+          document.documentElement.classList.add("is-arriving");
+          sessionStorage.removeItem("jb-enter");
+        }
+      } catch (e) {}
+    </script>
+  </head>
+  <body class="page-fest">
+    <div class="grain" aria-hidden="true"></div>
+    <div class="arrive" aria-hidden="true"></div>
+    <a class="skip" href="#welkom">Naar de inhoud</a>
+
+    <a class="home" href="index.html">Ingang</a>
+
+    <main class="issue">
+      <section id="welkom" class="welcome">
+        <figure class="shot shot-jojos">
+          <img
+            src="assets/web/jojos.jpg"
+            width="1400"
+            height="1836"
+            alt="Johanna en Joanna."
+          />
+        </figure>
+
+        <figure class="shot shot-benny">
+          <img
+            src="assets/web/benny.jpg"
+            width="1400"
+            height="1657"
+            alt="Liesbeth en Kenny."
+            loading="lazy"
+          />
+        </figure>
+
+        <div class="faces">
+          <figure>
+            <img src="assets/web/johanna.jpg" width="900" height="923" alt="Johanna." loading="lazy" />
+            <figcaption>Johanna</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/web/joanna.jpg" width="900" height="895" alt="Joanna." loading="lazy" />
+            <figcaption>Joanna</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/web/liesbeth.jpg" width="900" height="887" alt="Liesbeth." loading="lazy" />
+            <figcaption>Liesbeth</figcaption>
+          </figure>
+          <figure>
+            <img src="assets/web/kenny.jpg" width="900" height="877" alt="Kenny." loading="lazy" />
+            <figcaption>Kenny</figcaption>
+          </figure>
+        </div>
+
+        <div class="letter">
+          <p>In 2027 vieren wij de liefde én het leven!</p>
+          <h1 class="couplet">
+            <span>Elk apart</span>
+            <span>samen één feest</span>
+          </h1>
+          <p>Jullie aanwezigheid betekent de wereld voor ons.</p>
+          <p class="sign">
+            Alle liefs,
+            <span>Benny &amp; Jojo's</span>
+          </p>
+        </div>
+      </section>
+
+      <section id="praktisch" class="details">
+        <article class="sheet">
+          <div class="sheet-perf" aria-hidden="true"></div>
+          <div class="sheet-body">
+            <dl class="facts">
+              <div>
+                <dt>Datum</dt>
+                <dd>Zaterdag 28 augustus 2027</dd>
+              </div>
+              <div>
+                <dt>Tijdstip</dt>
+                <dd>Welkom vanaf 15:30 uur</dd>
+              </div>
+              <div>
+                <dt>Locatie</dt>
+                <dd>
+                  <span>Pottemaecker, Loweg 2, 8377 Meetkerke</span>
+                  <a
+                    id="route-link"
+                    href="https://www.google.com/maps/search/?api=1&amp;query=Pottemaecker%2C%20Loweg%202%2C%208377%20Meetkerke"
+                    >Routebeschrijving</a
+                  >
+                </dd>
+              </div>
+              <div>
+                <dt>Dresscode</dt>
+                <dd>A touch of festival</dd>
+              </div>
+            </dl>
+          </div>
+        </article>
+      </section>
+
+      <section class="giftband" aria-label="Cadeautip">
+        <p class="gift">
+          <svg viewBox="0 0 32 32" aria-hidden="true" focusable="false">
+            <rect x="3" y="8" width="26" height="18" fill="none" stroke="currentColor" stroke-width="1.6" />
+            <path d="M3 12l13 8 13-8" fill="none" stroke="currentColor" stroke-width="1.6" />
+          </svg>
+          <span>
+            <strong>Cadeautip</strong>
+            Een centje voor het koppel van wie je de uitnodiging kreeg ;)
+          </span>
+        </p>
+        <div class="accounts">
+          <article>
+            <h3>Jojo's</h3>
+            <p>Johanna &amp; Joanna</p>
+            <p class="iban" data-account="jojos">BE00 0000 0000 0000</p>
+          </article>
+          <article>
+            <h3>Benny</h3>
+            <p>Liesbeth &amp; Kenny</p>
+            <p class="iban" data-account="benny">BE00 0000 0000 0000</p>
+          </article>
+        </div>
+      </section>
+
+      <section class="moments-band" aria-label="Foto's">
+        <div class="moments">
+          <figure class="shot">
+            <img src="assets/web/jojos-2.jpg" width="1100" height="1359" alt="Johanna en Joanna." loading="lazy" />
+          </figure>
+          <figure class="shot">
+            <img src="assets/web/benny-3.jpg" width="1100" height="1304" alt="Liesbeth en Kenny." loading="lazy" />
+          </figure>
+        </div>
+      </section>
+
+      <section id="programma" class="program" data-lineup-section>
+        <div class="program-inner">
+          <p class="eyebrow">The Line-up</p>
+          <h2>Line-up</h2>
+          <p class="program-note" data-lineup-empty>De uren volgen.</p>
+          <div class="acts" data-lineup></div>
+        </div>
+      </section>
+
+      <section id="aanwezig" class="presence">
+        <div class="slip">
+          <p class="ticket-no">Ticket 3</p>
+          <h2 class="ticket-title">Don’t forget to sign up!</h2>
+          <p>
+            Iedereen die komt vult het formulier apart in. Ook wanneer jullie als koppel
+            uitgenodigd zijn, vult elk van jullie de eigen form in.
+          </p>
+          <a
+            class="confirm"
+            id="form-link"
+            href="https://docs.google.com/forms/d/e/1FAIpQLSfX2fwqWwdjJVDh3Qe2j4MEpJ_VK_m2BlBZePp1fRyAJiT-Wg/viewform"
+            target="_blank"
+            rel="noopener"
+          >
+            Bevestig je aanwezigheid
+            <span class="sr-only">opent in een nieuw tabblad</span>
+            <svg viewBox="0 0 32 16" aria-hidden="true" focusable="false">
+              <path d="M0 8h28M21 1l7 7-7 7" fill="none" stroke="currentColor" stroke-width="1.6" />
+            </svg>
+          </a>
+        </div>
+      </section>
+
+      <section id="regels" class="rules">
+        <article class="sheet">
+          <div class="sheet-perf" aria-hidden="true"></div>
+          <div class="sheet-body">
+            <p class="ticket-no">Ticket 4</p>
+            <h2 class="ticket-title">Festival Rules</h2>
+            <p class="rules-note">De afspraken volgen.</p>
+          </div>
+        </article>
+      </section>
+    </main>
+
+    <script src="js/config.js"></script>
+    <script src="js/main.js"></script>
+  </body>
+</html>
