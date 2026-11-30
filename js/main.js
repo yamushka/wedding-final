@@ -7,16 +7,26 @@
       "skip-in": "Naar de ingang",
       skip: "Naar de inhoud",
       ticket: "Ticket",
-      letter: "In 2027 vieren wij de liefde én het leven!",
-      presence: "Jullie aanwezigheid betekent de wereld voor ons.",
-      love: "Alle liefs,",
-      enter: "Kom binnen",
+      "pass-title": "All access",
+      tagline: "Less tradition. More celebration.",
+      welcome: "Welcome to our weddingfestival!",
+      "welcome-lead": "Welcome",
+      "welcome-rest": "to our weddingfestival!",
+      pitch: "Vier mensen, twee liefdesverhalen en één dansvloer.",
+      headliner: "Love is the headliner.",
+      guestlist: "En jij? Jij staat op onze guestlist!",
+      moments:
+        "De schoonste momenten beleef je samen. Een éénmalige editie die je niet wil missen!",
+      "moments-a": "De schoonste momenten beleef je samen.",
+      "moments-b": "Een éénmalige editie die je niet wil missen!",
+      "are-you-in": "Are you in?",
+      love: "Lots of love,",
+      enter: "Claim your ticket",
       "date-label": "Datum",
       date: "Zaterdag 28.08.2027",
       "time-label": "Tijdstip",
       time: "Welkom vanaf 15:30 uur",
       "place-label": "Locatie",
-      route: "Routebeschrijving",
       soon: "De uren volgen.",
       "gift-title": "Cadeautip",
       gift: "Een centje voor het koppel van wie je de uitnodiging kreeg.",
@@ -27,13 +37,8 @@
       strip: "Fotostrip van Johanna, Joanna, Liesbeth en Kenny.",
       booth: "Fotostrip: druk om het volgende frame te bekijken",
       "booth-hint": "Druk op de strip",
-      calendar: "Zet in je agenda",
       copy: "Kopieer IBAN",
       copied: "Gekopieerd",
-      reel: "Photobooth",
-      "reel-label": "Photobooth",
-      "reel-hint": "Tik voor de volgende foto",
-      "reel-btn": "Volgende fotostrook",
       "count-label": "Nog",
       "count-done": "Het feest is begonnen.",
       "count-days": "dagen",
@@ -46,16 +51,26 @@
       "skip-in": "Do wejścia",
       skip: "Do treści",
       ticket: "Bilet",
-      letter: "W 2027 świętujemy miłość i życie!",
-      presence: "Wasza obecność znaczy dla nas wszystko.",
-      love: "Całujemy,",
-      enter: "Wejdź",
+      "pass-title": "All access",
+      tagline: "Less tradition. More celebration.",
+      welcome: "Welcome to our weddingfestival!",
+      "welcome-lead": "Welcome",
+      "welcome-rest": "to our weddingfestival!",
+      pitch: "Cztery osoby, dwie historie miłosne i jeden parkiet.",
+      headliner: "Love is the headliner.",
+      guestlist: "A Ty? Jesteś na naszej guestliście!",
+      moments:
+        "Najpiękniejsze chwile przeżywa się razem. Jednorazowa edycja, której nie chcesz przegapić!",
+      "moments-a": "Najpiękniejsze chwile przeżywa się razem.",
+      "moments-b": "Jednorazowa edycja, której nie chcesz przegapić!",
+      "are-you-in": "Are you in?",
+      love: "Lots of love,",
+      enter: "Claim your ticket",
       "date-label": "Data",
       date: "Sobota 28.08.2027",
       "time-label": "Godzina",
       time: "Zapraszamy od 15:30",
       "place-label": "Miejsce",
-      route: "Dojazd",
       soon: "Godziny wkrótce.",
       "gift-title": "Prezent",
       gift: "Drobna kwota dla pary, od której dostaliście zaproszenie.",
@@ -66,13 +81,8 @@
       strip: "Fotopasek Johanny, Joanny, Liesbeth i Kenny'ego.",
       booth: "Fotopasek: naciśnij, by zobaczyć kolejną klatkę",
       "booth-hint": "Naciśnij pasek",
-      calendar: "Dodaj do kalendarza",
       copy: "Kopiuj IBAN",
       copied: "Skopiowano",
-      reel: "Photobooth",
-      "reel-label": "Photobooth",
-      "reel-hint": "Dotknij, by zobaczyć kolejne zdjęcie",
-      "reel-btn": "Kolejny kadr",
       "count-label": "Jeszcze",
       "count-done": "Impreza się zaczęła.",
       "count-days": "dni",
@@ -179,98 +189,6 @@
     });
   });
 
-  var reelFrames = [];
-  for (var r = 1; r <= 27; r += 1) {
-    reelFrames.push("assets/web/reel-" + String(r).padStart(2, "0") + ".jpg");
-  }
-  document.querySelectorAll("[data-reel]").forEach(function (reel) {
-    var img = reel.querySelector("[data-reel-frame]");
-    var num = reel.querySelector("[data-reel-n]");
-    var total = reel.querySelector("[data-reel-total]");
-    var mark = reel.querySelector(".reel-mark");
-    var btn = reel.querySelector("[data-reel-btn]");
-    var i = 0;
-    if (!img || !btn) return;
-    if (total) total.textContent = String(reelFrames.length);
-    if (num) num.textContent = "1";
-    btn.addEventListener("click", function () {
-      i = (i + 1) % reelFrames.length;
-      img.src = reelFrames[i];
-      if (num) num.textContent = String(i + 1);
-      if (mark) mark.style.transform = "scaleX(" + (i + 1) / reelFrames.length + ")";
-      if (!reduce) {
-        img.classList.remove("is-print");
-        void img.offsetWidth;
-        img.classList.add("is-print");
-      }
-    });
-  });
-
-  function icsStamp(date) {
-    function pad(n) {
-      return String(n).padStart(2, "0");
-    }
-    return (
-      date.getUTCFullYear() +
-      pad(date.getUTCMonth() + 1) +
-      pad(date.getUTCDate()) +
-      "T" +
-      pad(date.getUTCHours()) +
-      pad(date.getUTCMinutes()) +
-      pad(date.getUTCSeconds()) +
-      "Z"
-    );
-  }
-
-  function calendarBody() {
-    var end = new Date(EVENT.getTime() + 10.5 * 60 * 60 * 1000);
-    return [
-      "BEGIN:VCALENDAR",
-      "VERSION:2.0",
-      "PRODID:-//JOJO'S & BENNY//Festival//NL",
-      "CALSCALE:GREGORIAN",
-      "METHOD:PUBLISH",
-      "BEGIN:VEVENT",
-      "UID:jojo-benny-20270828@wedding-final",
-      "DTSTAMP:" + icsStamp(new Date()),
-      "DTSTART:" + icsStamp(EVENT),
-      "DTEND:" + icsStamp(end),
-      "SUMMARY:JOJO'S & BENNY",
-      "LOCATION:Pottemaecker\\, Loweg 2\\, 8377 Meetkerke",
-      "DESCRIPTION:Elk apart\\, samen één feest. Welkom vanaf 15:30.",
-      "STATUS:CONFIRMED",
-      "END:VEVENT",
-      "END:VCALENDAR",
-    ].join("\r\n");
-  }
-
-  var calendarFile = "jojo-benny.ics";
-  document.querySelectorAll("[data-calendar]").forEach(function (link) {
-    link.setAttribute("href", calendarFile);
-    link.removeAttribute("download");
-    link.addEventListener("click", function (event) {
-      var mobile = /iPhone|iPad|iPod|Android/i.test(navigator.userAgent || "");
-      if (!mobile) {
-        event.preventDefault();
-        var blob = new Blob([calendarBody()], {
-          type: "text/calendar;charset=utf-8",
-        });
-        var url = URL.createObjectURL(blob);
-        var temp = document.createElement("a");
-        temp.href = url;
-        temp.download = calendarFile;
-        document.body.appendChild(temp);
-        temp.click();
-        temp.remove();
-        window.setTimeout(function () {
-          URL.revokeObjectURL(url);
-        }, 1000);
-        return;
-      }
-      // Mobile: open the real .ics file so the phone calendar can import it.
-    });
-  });
-
   function tick(value, label) {
     return (
       '<span class="tick"><strong>' +
@@ -338,7 +256,7 @@
   });
 
   if (!reduce && "IntersectionObserver" in window) {
-    document.querySelectorAll(".stamps, .poster-art, .reel, .close-frame").forEach(function (el) {
+    document.querySelectorAll(".stamps").forEach(function (el) {
       el.classList.add("is-waiting");
     });
     var watcher = new IntersectionObserver(
@@ -362,9 +280,6 @@
 
   var form = document.getElementById("form-link");
   if (form && festival.formUrl) form.href = festival.formUrl;
-
-  var route = document.getElementById("route-link");
-  if (route && festival.mapsUrl) route.href = festival.mapsUrl;
 
   var accounts = festival.accounts || {};
   document.querySelectorAll("[data-account]").forEach(function (el) {

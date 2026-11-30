@@ -1,256 +1,222 @@
 <!DOCTYPE html>
 <html lang="nl">
-  <head>
-    <meta charset="utf-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1" />
-    <title>JOJO'S &amp; BENNY — 28 augustus 2027</title>
-    <meta
-      name="description"
-      content="Elk apart, samen één feest. Zaterdag 28 augustus 2027, welkom vanaf 15.30 uur, Pottemaecker in Meetkerke."
-    />
-    <meta name="robots" content="noindex" />
-    <meta name="theme-color" content="#07140E" />
-    <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-    <link rel="preconnect" href="https://fonts.googleapis.com" />
-    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-    <link
-      href="https://fonts.googleapis.com/css2?family=Archivo+Black&family=Archivo:wght@400;500;600;700&display=swap"
-      rel="stylesheet"
-    />
-    <link rel="stylesheet" href="css/site.css" />
-    <script>
-      try {
-        if (
-          sessionStorage.getItem("jb-enter") === "1" &&
-          !matchMedia("(prefers-reduced-motion: reduce)").matches
-        ) {
-          document.documentElement.classList.add("is-arriving");
-          sessionStorage.removeItem("jb-enter");
-        }
-      } catch (e) {}
-    </script>
-  </head>
-  <body class="fest">
-    <div class="wash" aria-hidden="true"></div>
-    <a class="skip" href="#praktisch" data-i18n="skip">Naar de inhoud</a>
 
-    <header class="top">
-      <a class="mark" href="index.html">Jojo's &amp; Benny</a>
-      <div class="top-side">
-        <div class="langs" role="group" data-i18n-label="lang" aria-label="Taal">
-          <button type="button" data-lang="nl" aria-pressed="true">NL</button>
-          <button type="button" data-lang="pl">PL</button>
-        </div>
-        <p class="held">28.08.2027</p>
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>JOJO'S &amp; BENNY — 28 augustus 2027</title>
+  <meta name="description"
+    content="Elk apart, samen één feest. Zaterdag 28 augustus 2027, welkom vanaf 15.30 uur, Pottemaecker in Meetkerke." />
+  <meta name="robots" content="noindex" />
+  <meta name="theme-color" content="#050505" />
+  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="stylesheet" href="css/site.css?v=pass60" />
+  <script>
+    try {
+      if (
+        sessionStorage.getItem("jb-enter") === "1" &&
+        !matchMedia("(prefers-reduced-motion: reduce)").matches
+      ) {
+        document.documentElement.classList.add("is-arriving");
+        sessionStorage.removeItem("jb-enter");
+      }
+    } catch (e) { }
+  </script>
+</head>
+
+<body class="fest horst">
+  <div class="wash" aria-hidden="true"></div>
+  <a class="skip" href="#praktisch" data-i18n="skip">Naar de inhoud</a>
+
+  <header class="top">
+    <a class="mark" href="index.html">Jojo's &amp; Benny</a>
+    <div class="top-side">
+      <div class="langs" role="group" data-i18n-label="lang" aria-label="Taal">
+        <button type="button" data-lang="nl" aria-pressed="true">NL</button>
+        <button type="button" data-lang="pl">PL</button>
       </div>
-    </header>
+      <p class="held">28.08.2027</p>
+    </div>
+  </header>
 
-    <main>
-      <section id="praktisch" class="pass sheet">
-        <header class="ticket-top">
-          <p class="kicker"><span data-i18n="ticket">Ticket</span> 2</p>
+  <main class="deck">
+    <section id="praktisch" class="board board-a neon-magenta">
+      <div class="board-scallop top" aria-hidden="true"></div>
+      <div class="board-face">
+        <div class="board-grain" aria-hidden="true"></div>
+        <div class="neon-bloom" aria-hidden="true"></div>
+        <span class="notch left" aria-hidden="true"></span>
+        <span class="notch right" aria-hidden="true"></span>
+
+        <header class="board-head">
+          <p class="board-mark neon-tag">J&amp;B</p>
+          <p class="board-serial neon-serial">02 · All access</p>
         </header>
-        <h2>Practicalities</h2>
-        <div class="pass-body">
-          <div class="stub-side">
-            <div class="stamps">
-              <img src="assets/web/johanna.jpg" width="900" height="923" alt="Johanna." />
-              <img src="assets/web/joanna.jpg" width="900" height="895" alt="Joanna." />
-              <img src="assets/web/liesbeth.jpg" width="900" height="887" alt="Liesbeth." />
-              <img src="assets/web/kenny.jpg" width="900" height="877" alt="Kenny." />
-            </div>
-            <div class="code" aria-hidden="true"><span class="bars"></span></div>
-          </div>
-          <div class="perf" aria-hidden="true"></div>
-          <div class="note">
-            <dl class="facts">
-              <div class="day">
-                <dt data-i18n="date-label">Datum</dt>
-                <dd>
-                  <span data-i18n="date">Zaterdag 28.08.2027</span>
-                  <a class="cal" data-calendar href="jojo-benny.ics" data-i18n="calendar">Zet in je agenda</a>
-                </dd>
-              </div>
-              <div>
-                <dt data-i18n="time-label">Tijdstip</dt>
-                <dd data-i18n="time">Welkom vanaf 15:30 uur</dd>
-              </div>
-              <div>
-                <dt data-i18n="place-label">Locatie</dt>
-                <dd>
-                  Pottemaecker, Loweg 2, 8377 Meetkerke
-                  <a
-                    id="route-link"
-                    data-i18n="route"
-                    href="https://www.google.com/maps/search/?api=1&amp;query=Pottemaecker%2C%20Loweg%202%2C%208377%20Meetkerke"
-                    >Routebeschrijving</a
-                  >
-                </dd>
-              </div>
-              <div>
-                <dt>Dresscode</dt>
-                <dd>A touch of festival</dd>
-              </div>
-            </dl>
-            <div class="clock" data-countdown aria-live="polite"></div>
-          </div>
+
+        <h2 data-i18n="pass-title">All access</h2>
+
+        <div class="quad stamps">
+          <img src="assets/web/johanna.jpg" width="900" height="923" alt="Johanna." />
+          <img src="assets/web/joanna.jpg" width="900" height="895" alt="Joanna." />
+          <img src="assets/web/liesbeth.jpg" width="900" height="887" alt="Liesbeth." />
+          <img src="assets/web/kenny.jpg" width="900" height="877" alt="Kenny." />
         </div>
-      </section>
 
-      <div class="bridge" aria-hidden="true"></div>
+        <dl class="board-meta compact">
+          <div>
+            <dt data-i18n="date-label">Datum</dt>
+            <dd data-i18n="date">Zaterdag 28.08.2027</dd>
+          </div>
+          <div>
+            <dt data-i18n="time-label">Tijdstip</dt>
+            <dd data-i18n="time">Welkom vanaf 15:30 uur</dd>
+          </div>
+          <div>
+            <dt data-i18n="place-label">Locatie</dt>
+            <dd>Pottemaecker, Meetkerke</dd>
+          </div>
+          <div>
+            <dt>Cabin</dt>
+            <dd>A touch of festival</dd>
+          </div>
+        </dl>
 
-      <section id="programma" class="pass poster" data-lineup-section>
-        <header class="ticket-top">
-          <p class="kicker"><span data-i18n="ticket">Ticket</span> 3</p>
+        <div class="clock" data-countdown aria-live="polite"></div>
+
+        <div class="board-foot">
+          <div class="board-hcode" aria-hidden="true"><span class="bars"></span></div>
+          <span class="board-glyph" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="board-scallop bottom" aria-hidden="true"></div>
+    </section>
+
+    <section id="programma" class="board board-b neon-acid" data-lineup-section>
+      <div class="board-scallop top" aria-hidden="true"></div>
+      <div class="board-face">
+        <div class="board-grain" aria-hidden="true"></div>
+        <div class="neon-bloom" aria-hidden="true"></div>
+        <span class="notch left" aria-hidden="true"></span>
+        <span class="notch right" aria-hidden="true"></span>
+
+        <header class="board-head">
+          <p class="board-mark ghost neon-tag">Stage</p>
+          <p class="board-serial neon-serial">03 · Line-up</p>
         </header>
+
         <h2>Line-up</h2>
-        <div class="poster-board">
-          <div class="poster-art" aria-hidden="true">
-            <img class="face" src="assets/web/jojos-a.jpg" width="883" height="1100" alt="" loading="lazy" />
-            <img class="face" src="assets/web/benny-a.jpg" width="929" height="1100" alt="" loading="lazy" />
-            <img class="face" src="assets/web/jojos-c.jpg" width="871" height="1100" alt="" loading="lazy" />
-            <img class="face" src="assets/web/benny-b.jpg" width="856" height="1100" alt="" loading="lazy" />
-          </div>
-          <div class="poster-type">
-            <p class="soon" data-lineup-empty data-i18n="soon">De uren volgen.</p>
-            <div class="acts" data-lineup></div>
-            <div class="code" aria-hidden="true"><span class="bars alt"></span></div>
-          </div>
+        <p class="soon" data-lineup-empty data-i18n="soon">De uren volgen.</p>
+        <div class="acts" data-lineup></div>
+
+        <div class="quad stamps">
+          <img class="face" src="assets/web/jojos-a.jpg" width="883" height="1100" alt="" loading="lazy" />
+          <img class="face" src="assets/web/benny-a.jpg" width="929" height="1100" alt="" loading="lazy" />
+          <img class="face" src="assets/web/jojos-b.jpg" width="869" height="1100" alt="" loading="lazy" />
+          <img class="face" src="assets/web/benny-c.jpg" width="860" height="1100" alt="" loading="lazy" />
         </div>
-      </section>
 
-      <div class="bridge" aria-hidden="true"></div>
-
-      <section
-        class="reel"
-        data-reel
-        aria-label="Photobooth"
-        data-i18n-label="reel"
-      >
-        <button type="button" class="reel-stage" data-reel-btn data-i18n-label="reel-btn" aria-label="Volgende fotostrook">
-          <img
-            src="assets/web/reel-01.jpg"
-            width="877"
-            height="900"
-            alt=""
-            data-reel-frame
-          />
-          <span class="reel-mark" aria-hidden="true"></span>
-        </button>
-        <div class="reel-meta">
-          <p class="reel-label" data-i18n="reel-label">Photobooth</p>
-          <p class="reel-hint" data-i18n="reel-hint">Tik voor de volgende foto</p>
-          <p class="reel-count" aria-hidden="true"><span data-reel-n>1</span>/<span data-reel-total>27</span></p>
+        <div class="board-foot invert">
+          <span class="board-glyph" aria-hidden="true"></span>
+          <div class="board-hcode" aria-hidden="true"><span class="bars"></span></div>
         </div>
-      </section>
+      </div>
+      <div class="board-scallop bottom" aria-hidden="true"></div>
+    </section>
 
-      <div class="bridge" aria-hidden="true"></div>
+    <section id="cadeau" class="board board-c neon-orange">
+      <div class="board-scallop top" aria-hidden="true"></div>
+      <div class="board-face">
+        <div class="board-grain" aria-hidden="true"></div>
+        <div class="neon-bloom" aria-hidden="true"></div>
+        <span class="notch left" aria-hidden="true"></span>
+        <span class="notch right" aria-hidden="true"></span>
 
-      <section id="cadeau" class="pass sheet gift-pass">
-        <header class="ticket-top">
-          <p class="kicker"><span data-i18n="ticket">Ticket</span> 4</p>
+        <header class="board-head">
+          <p class="board-mark neon-tag">Tip</p>
+          <p class="board-serial neon-serial">04 · Tip jar</p>
         </header>
+
         <h2 data-i18n="gift-title">Cadeautip</h2>
-        <div class="pass-body">
-          <div class="stub-side">
-            <div class="stamps">
-              <img src="assets/web/johanna-2.jpg" width="991" height="1000" alt="Johanna." loading="lazy" />
-              <img src="assets/web/joanna-2.jpg" width="980" height="1000" alt="Joanna." loading="lazy" />
-              <img src="assets/web/liesbeth-2.jpg" width="1000" height="966" alt="Liesbeth." loading="lazy" />
-              <img src="assets/web/kenny-2.jpg" width="987" height="1000" alt="Kenny." loading="lazy" />
-            </div>
-            <div class="code" aria-hidden="true"><span class="bars alt"></span></div>
-          </div>
-          <div class="perf" aria-hidden="true"></div>
-          <div class="note">
-            <p class="tip" data-i18n="gift">Een centje voor het koppel van wie je de uitnodiging kreeg.</p>
-            <div class="accounts">
-              <article>
-                <h3>Jojo's</h3>
-                <p>Johanna &amp; Joanna</p>
-                <p class="iban" data-account="jojos">BE00 0000 0000 0000</p>
-                <button type="button" class="copy" data-copy="jojos" data-i18n="copy">Kopieer IBAN</button>
-              </article>
-              <article>
-                <h3>Benny</h3>
-                <p>Liesbeth &amp; Kenny</p>
-                <p class="iban" data-account="benny">BE00 0000 0000 0000</p>
-                <button type="button" class="copy" data-copy="benny" data-i18n="copy">Kopieer IBAN</button>
-              </article>
-            </div>
-          </div>
+        <p class="tip" data-i18n="gift">Een centje voor het koppel van wie je de uitnodiging kreeg.</p>
+
+        <div class="quad stamps">
+          <img class="face" src="assets/web/jojos-c.jpg" width="871" height="1100" alt="Johanna en Joanna."
+            loading="lazy" />
+          <img class="face" src="assets/web/benny-b.jpg" width="856" height="1100" alt="Liesbeth en Kenny."
+            loading="lazy" />
+          <img src="assets/web/johanna.jpg" width="900" height="923" alt="" loading="lazy" />
+          <img src="assets/web/kenny.jpg" width="900" height="877" alt="" loading="lazy" />
         </div>
-      </section>
 
-      <div class="bridge" aria-hidden="true"></div>
+        <div class="accounts">
+          <article>
+            <h3>Jojo's</h3>
+            <p>Johanna &amp; Joanna</p>
+            <p class="iban" data-account="jojos">BE00 0000 0000 0000</p>
+            <button type="button" class="copy" data-copy="jojos" data-i18n="copy">Kopieer IBAN</button>
+          </article>
+          <article>
+            <h3>Benny</h3>
+            <p>Liesbeth &amp; Kenny</p>
+            <p class="iban" data-account="benny">BE00 0000 0000 0000</p>
+            <button type="button" class="copy" data-copy="benny" data-i18n="copy">Kopieer IBAN</button>
+          </article>
+        </div>
 
-      <section id="aanwezig" class="pass sheet flip signup">
-        <header class="ticket-top">
-          <p class="kicker"><span data-i18n="ticket">Ticket</span> 5</p>
+        <div class="board-foot">
+          <div class="board-hcode" aria-hidden="true"><span class="bars"></span></div>
+          <span class="code-id light">0480827</span>
+        </div>
+      </div>
+      <div class="board-scallop bottom" aria-hidden="true"></div>
+    </section>
+
+    <section id="aanwezig" class="board board-d neon-violet">
+      <div class="board-scallop top" aria-hidden="true"></div>
+      <div class="board-face">
+        <div class="board-grain" aria-hidden="true"></div>
+        <div class="neon-bloom" aria-hidden="true"></div>
+        <span class="notch left" aria-hidden="true"></span>
+        <span class="notch right" aria-hidden="true"></span>
+
+        <header class="board-head">
+          <p class="board-mark neon-tag">In</p>
+          <p class="board-serial neon-serial">05 · Rsvp</p>
         </header>
+
         <h2>Don’t forget to sign up!</h2>
-        <div class="pass-body">
-          <div class="stub-side">
-            <div class="stamps mix">
-              <img class="face" src="assets/web/jojos-b.jpg" width="869" height="1100" alt="Johanna en Joanna." loading="lazy" />
-              <img class="face" src="assets/web/benny-c.jpg" width="860" height="1100" alt="Liesbeth en Kenny." loading="lazy" />
-              <img src="assets/web/johanna-3.jpg" width="997" height="1000" alt="Johanna." loading="lazy" />
-              <img src="assets/web/joanna-3.jpg" width="977" height="1000" alt="Joanna." loading="lazy" />
-              <img src="assets/web/liesbeth-3.jpg" width="1000" height="994" alt="Liesbeth." loading="lazy" />
-              <img src="assets/web/kenny-3.jpg" width="1000" height="995" alt="Kenny." loading="lazy" />
-            </div>
-            <div class="code" aria-hidden="true"><span class="bars"></span></div>
-          </div>
-          <div class="perf" aria-hidden="true"></div>
-          <div class="note">
-            <p data-i18n="signup">
-              Iedereen die komt vult het formulier apart in. Ook wanneer jullie als koppel
-              uitgenodigd zijn, vult elk van jullie de eigen form in.
-            </p>
-            <a
-              class="go"
-              id="form-link"
-              href="https://docs.google.com/forms/d/e/1FAIpQLSfX2fwqWwdjJVDh3Qe2j4MEpJ_VK_m2BlBZePp1fRyAJiT-Wg/viewform"
-              target="_blank"
-              rel="noopener"
-            >
-              <span data-i18n="confirm">Bevestig je aanwezigheid</span>
-              <span class="sr-only" data-i18n="newtab">opent in een nieuw tabblad</span>
-            </a>
-          </div>
-        </div>
-      </section>
-
-      <div class="bridge" aria-hidden="true"></div>
-
-      <section class="close">
-        <p class="close-line">
-          <span class="close-words">
-            <span>Elk apart,</span>
-            <span>samen één feest</span>
-          </span>
+        <p data-i18n="signup">
+          Iedereen die komt vult het formulier apart in. Ook wanneer jullie als koppel
+          uitgenodigd zijn, vult elk van jullie de eigen form in.
         </p>
-        <div class="close-frame">
-          <img
-            src="assets/web/close.jpg"
-            width="1000"
-            height="1000"
-            alt="Johanna, Joanna, Liesbeth en Kenny."
-            data-i18n-alt="strip"
-          />
-        </div>
-        <div class="close-side">
-          <p class="close-names">
-            <span>Johanna &amp; Joanna</span>
-            <span>Liesbeth &amp; Kenny</span>
-          </p>
-          <div class="clock close-clock" data-countdown aria-live="polite"></div>
-          <a class="cal" data-calendar href="jojo-benny.ics" data-i18n="calendar">Zet in je agenda</a>
-        </div>
-      </section>
-    </main>
 
-    <script src="js/config.js"></script>
-    <script src="js/main.js"></script>
-  </body>
+        <div class="quad stamps">
+          <img class="face" src="assets/web/jojos-b.jpg" width="869" height="1100" alt="Johanna en Joanna."
+            loading="lazy" />
+          <img class="face" src="assets/web/benny-c.jpg" width="860" height="1100" alt="Liesbeth en Kenny."
+            loading="lazy" />
+          <img src="assets/web/joanna.jpg" width="900" height="895" alt="" loading="lazy" />
+          <img src="assets/web/liesbeth.jpg" width="900" height="887" alt="" loading="lazy" />
+        </div>
+
+        <a class="board-cta wide neon-cta" id="form-link"
+          href="https://docs.google.com/forms/d/e/1FAIpQLSfX2fwqWwdjJVDh3Qe2j4MEpJ_VK_m2BlBZePp1fRyAJiT-Wg/viewform"
+          target="_blank" rel="noopener">
+          <span data-i18n="confirm">Bevestig je aanwezigheid</span>
+          <span class="sr-only" data-i18n="newtab">opent in een nieuw tabblad</span>
+        </a>
+
+        <div class="board-foot">
+          <div class="board-hcode" aria-hidden="true"><span class="bars"></span></div>
+          <span class="board-glyph" aria-hidden="true"></span>
+        </div>
+      </div>
+      <div class="board-scallop bottom" aria-hidden="true"></div>
+    </section>
+  </main>
+
+  <script src="js/config.js"></script>
+  <script src="js/main.js"></script>
+</body>
+
 </html>
