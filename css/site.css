@@ -45,7 +45,8 @@
     radial-gradient(circle at 100% 0, var(--hole)) right / 51% 100% no-repeat;
   --cut-right:
     radial-gradient(circle at 100% 0, var(--hole)) top / 100% 51% no-repeat,
-    radial-gradient(circle at 100% 100%, var(--hole)) bottom / 100% 51% no-repeat;
+    radial-gradient(circle at 100% 100%, var(--hole)) bottom / 100% 51%
+      no-repeat;
   --cut-left:
     radial-gradient(circle at 0 0, var(--hole)) top / 100% 51% no-repeat,
     radial-gradient(circle at 0 100%, var(--hole)) bottom / 100% 51% no-repeat;
@@ -296,11 +297,61 @@ html.is-arriving .wash {
   --soft: rgba(23, 19, 23, 0.7);
   --rule: rgba(23, 19, 23, 0.22);
   --perf: rgba(23, 19, 23, 0.45);
-  --dot: rgba(23, 19, 23, 0.16);
+  --sc: 0.28rem;
+  --sc-step: 1rem;
+  --sc-hole: #0000 var(--sc), #000 calc(var(--sc) + 0.5px);
+  --tooth: 0.5rem;
+  --punch: #0000 0.2rem, #000 calc(0.2rem + 0.5px);
+  --corner: #0000 0.9rem, #000 calc(0.9rem + 0.5px);
+  /* Die-cut edge on the stub end; each ticket picks its own cut */
+  --edge: radial-gradient(circle at 50% 100%, var(--sc-hole)) bottom / var(--sc-step) 100% round no-repeat;
 
   display: grid;
   grid-template-columns: minmax(0, 1fr);
   color: var(--ink);
+  border-radius: 0.75rem;
+  overflow: hidden;
+  -webkit-mask: var(--edge);
+  mask: var(--edge);
+}
+
+.tkt--entry {
+  --edge: radial-gradient(circle at 50% 0, var(--sc-hole)) top / var(--sc-step) 100% round no-repeat;
+}
+
+/* Line-up: pinking-shear teeth */
+#programma {
+  --edge:
+    linear-gradient(#000 0 0) top / 100% calc(100% - var(--tooth)) no-repeat,
+    conic-gradient(from -45deg at 50% 100%, #000 0 90deg, #0000 0) bottom / calc(var(--tooth) * 2) var(--tooth) round no-repeat;
+}
+
+/* Overnight: wide, soft scallops */
+#slapen {
+  --sc: 0.45rem;
+  --sc-step: 1.5rem;
+}
+
+/* Gift: a row of punched holes */
+#cadeau {
+  --edge: radial-gradient(circle at 50% calc(100% - 0.7rem), var(--punch)) bottom / 1rem 100% round no-repeat;
+}
+
+/* RSVP: admit-one, scalloped at both ends */
+#aanwezig {
+  --edge:
+    radial-gradient(circle at 50% 0, var(--sc-hole)) top / var(--sc-step) 51% round no-repeat,
+    radial-gradient(circle at 50% 100%, var(--sc-hole)) bottom / var(--sc-step) 51% round no-repeat;
+}
+
+/* Closing: classic theatre ticket, scooped corners */
+#totziens {
+  border-radius: 0;
+  --edge:
+    radial-gradient(circle at 0 0, var(--corner)) top left / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 0, var(--corner)) top right / 51% 51% no-repeat,
+    radial-gradient(circle at 0 100%, var(--corner)) bottom left / 51% 51% no-repeat,
+    radial-gradient(circle at 100% 100%, var(--corner)) bottom right / 51% 51% no-repeat;
 }
 
 .tkt__main,
@@ -308,18 +359,6 @@ html.is-arriving .wash {
   position: relative;
   isolation: isolate;
   min-width: 0;
-}
-
-/* Halftone on the stub */
-.tkt__stub::before {
-  content: "";
-  position: absolute;
-  inset: 0;
-  z-index: -1;
-  pointer-events: none;
-  background: radial-gradient(circle, var(--dot) 0.8px, transparent 1.3px) 0 0 / 5px 5px;
-  -webkit-mask: linear-gradient(to right, #000, transparent 85%);
-  mask: linear-gradient(to right, #000, transparent 85%);
 }
 
 .tkt__main {
@@ -361,7 +400,6 @@ html.is-arriving .wash {
   --soft: rgba(198, 240, 228, 0.74);
   --rule: rgba(198, 240, 228, 0.24);
   --perf: rgba(198, 240, 228, 0.45);
-  --dot: rgba(198, 240, 228, 0.16);
 }
 
 .tkt--plum {
@@ -453,9 +491,7 @@ html.is-arriving .wash {
   min-height: 100dvh;
   display: grid;
   place-items: center;
-  padding:
-    max(3.5rem, calc(env(safe-area-inset-top) + 3rem))
-    var(--pad-x)
+  padding: max(3.5rem, calc(env(safe-area-inset-top) + 3rem)) var(--pad-x)
     max(2.5rem, calc(env(safe-area-inset-bottom) + 2rem));
 }
 
@@ -475,7 +511,6 @@ html.is-arriving .wash {
   border-radius: 3px 3px 0 0;
   color: var(--mint);
   --soft: rgba(198, 240, 228, 0.74);
-  --dot: rgba(198, 240, 228, 0.14);
   -webkit-mask: var(--cut-bottom);
   mask: var(--cut-bottom);
 }
@@ -896,7 +931,8 @@ html.is-arriving .wash {
 
 .deck > .tkt {
   --tilt: 0deg;
-  transform: rotate(var(--tilt));
+  --shift: 0rem;
+  transform: translateX(var(--shift)) rotate(var(--tilt));
   transition:
     transform 0.7s var(--ease),
     opacity 0.7s var(--ease);
@@ -904,7 +940,7 @@ html.is-arriving .wash {
 
 .js .deck > .tkt:not(.is-in) {
   opacity: 0;
-  transform: translateY(3rem) rotate(calc(var(--tilt) - 2.5deg));
+  transform: translate(var(--shift), 3rem) rotate(calc(var(--tilt) - 2.5deg));
 }
 
 /* ===================== RESPONSIVE ===================== */
@@ -926,6 +962,27 @@ html.is-arriving .wash {
 @media (min-width: 760px) {
   .tkt {
     grid-template-columns: minmax(0, 1fr) var(--stub);
+    --edge: radial-gradient(circle at 100% 50%, var(--sc-hole)) right / 100% var(--sc-step) no-repeat round;
+  }
+
+  .tkt--entry {
+    --edge: radial-gradient(circle at 0 50%, var(--sc-hole)) left / 100% var(--sc-step) no-repeat round;
+  }
+
+  #programma {
+    --edge:
+      linear-gradient(#000 0 0) left / calc(100% - var(--tooth)) 100% no-repeat,
+      conic-gradient(from 225deg at 100% 50%, #000 0 90deg, #0000 0) right / var(--tooth) calc(var(--tooth) * 2) no-repeat round;
+  }
+
+  #cadeau {
+    --edge: radial-gradient(circle at calc(100% - 0.7rem) 50%, var(--punch)) right / 100% 1rem no-repeat round;
+  }
+
+  #aanwezig {
+    --edge:
+      radial-gradient(circle at 0 50%, var(--sc-hole)) left / 51% var(--sc-step) no-repeat round,
+      radial-gradient(circle at 100% 50%, var(--sc-hole)) right / 51% var(--sc-step) no-repeat round;
   }
 
   .tkt__main {
@@ -945,11 +1002,6 @@ html.is-arriving .wash {
     border-radius: 0 3px 3px 0;
     -webkit-mask: var(--cut-left);
     mask: var(--cut-left);
-  }
-
-  .tkt__stub::before {
-    -webkit-mask: linear-gradient(to bottom, #000, transparent 80%);
-    mask: linear-gradient(to bottom, #000, transparent 80%);
   }
 
   .tkt__stub .tkt__code {
@@ -1073,7 +1125,27 @@ html.is-arriving .wash {
   .deck > .tkt:nth-of-type(even) {
     --tilt: 0.5deg;
   }
+}
 
+@media (min-width: 760px) and (max-width: 1023px) {
+  .tkt__split {
+    grid-template-columns: minmax(0, 1fr);
+  }
+
+  .portraits {
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+  }
+}
+
+/* Wide screens: tickets lie slightly scattered */
+@media (min-width: 1100px) {
+  .deck > .tkt:nth-of-type(odd) {
+    --shift: -1.5rem;
+  }
+
+  .deck > .tkt:nth-of-type(even) {
+    --shift: 1.5rem;
+  }
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -1100,6 +1172,6 @@ html.is-arriving .wash {
 
   .js .deck > .tkt:not(.is-in) {
     opacity: 1;
-    transform: rotate(var(--tilt));
+    transform: translateX(var(--shift)) rotate(var(--tilt));
   }
 }
