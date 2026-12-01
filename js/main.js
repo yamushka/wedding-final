@@ -104,6 +104,7 @@
 
   var lang = "nl";
   var reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  var hasVT = "CSSViewTransitionRule" in window;
   var EVENT = new Date("2027-08-28T15:30:00+02:00");
 
   function currentLang() {
@@ -130,6 +131,10 @@
     var dict = STR[lang];
     document.documentElement.lang = lang;
     document.querySelectorAll("[data-i18n]").forEach(function (el) {
+      if (el.classList.contains("is-copied")) {
+        el.textContent = "✓ " + t("copied");
+        return;
+      }
       var value = dict[el.getAttribute("data-i18n")];
       if (value != null) el.textContent = value;
     });
@@ -159,11 +164,22 @@
 
   applyLang(currentLang());
 
+  window.addEventListener("pageshow", function () {
+    document.body.classList.remove("is-leaving");
+    applyLang(currentLang());
+  });
+
   document.querySelectorAll("[data-lang]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var code = btn.getAttribute("data-lang") === "pl" ? "pl" : "nl";
       try {
         localStorage.setItem("jb-lang", code);
+      } catch (e) {}
+      try {
+        var url = new URL(window.location.href);
+        if (code === "pl") url.searchParams.set("lang", "pl");
+        else url.searchParams.delete("lang");
+        history.replaceState(null, "", url.pathname + url.search + url.hash);
       } catch (e) {}
       applyLang(code);
     });
@@ -173,6 +189,7 @@
     link.addEventListener("click", function (event) {
       if (
         reduce ||
+        hasVT ||
         event.metaKey ||
         event.ctrlKey ||
         event.shiftKey ||
@@ -188,7 +205,7 @@
       document.body.classList.add("is-leaving");
       window.setTimeout(function () {
         window.location.href = link.href;
-      }, 480);
+      }, 210);
     });
   });
 
@@ -236,6 +253,20 @@
     if (!document.hidden) paintCountdown();
   });
 
+  function fallbackCopy(text) {
+    var area = document.createElement("textarea");
+    area.value = text;
+    area.setAttribute("readonly", "");
+    area.style.position = "fixed";
+    area.style.opacity = "0";
+    document.body.appendChild(area);
+    area.select();
+    try {
+      document.execCommand("copy");
+    } catch (e) {}
+    document.body.removeChild(area);
+  }
+
   document.querySelectorAll("[data-copy]").forEach(function (btn) {
     btn.addEventListener("click", function () {
       var key = btn.getAttribute("data-copy");
@@ -243,16 +274,24 @@
       var value = target ? target.textContent.trim() : "";
       if (!value) return;
       var done = function () {
-        btn.textContent = t("copied");
-        window.setTimeout(function () {
+        if (btn._copyTimer) window.clearTimeout(btn._copyTimer);
+        btn.classList.add("is-copied");
+        if (target) target.classList.add("is-copied");
+        btn.textContent = "✓ " + t("copied");
+        btn._copyTimer = window.setTimeout(function () {
+          btn.classList.remove("is-copied");
+          if (target) target.classList.remove("is-copied");
           btn.textContent = t("copy");
-        }, 1600);
+          btn._copyTimer = null;
+        }, 1800);
       };
       if (navigator.clipboard && navigator.clipboard.writeText) {
         navigator.clipboard.writeText(value).then(done).catch(function () {
+          fallbackCopy(value);
           done();
         });
       } else {
+        fallbackCopy(value);
         done();
       }
     });

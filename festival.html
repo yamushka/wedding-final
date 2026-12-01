@@ -9,13 +9,14 @@
     content="Elk apart, samen één feest. Zaterdag 28 augustus 2027, welkom vanaf 15.30 uur, Pottemaecker in Meetkerke." />
   <meta name="robots" content="noindex" />
   <meta name="theme-color" content="#171317" />
-  <link rel="icon" href="favicon.svg" type="image/svg+xml" />
+  <link rel="icon" href="favicon.svg?v=pol1" type="image/svg+xml" />
   <link rel="preload" href="css/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin />
   <link rel="preload" href="css/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/site.css?v=shape4" />
+  <link rel="stylesheet" href="css/site.css?v=pol1" />
   <script>
     try {
       if (
+        !("CSSViewTransitionRule" in window) &&
         sessionStorage.getItem("jb-enter") === "1" &&
         !matchMedia("(prefers-reduced-motion: reduce)").matches
       ) {
@@ -47,10 +48,10 @@
 
         <div class="tkt__split">
           <div class="portraits">
-            <img src="assets/web/johanna.jpg?v=vio1" width="878" height="900" alt="Johanna." />
-            <img src="assets/web/joanna.jpg?v=vio1" width="900" height="895" alt="Joanna." />
-            <img src="assets/web/betty.jpg?v=vio1" width="900" height="887" alt="Liesbeth." />
-            <img src="assets/web/kenny.jpg?v=vio1" width="900" height="877" alt="Kenny." />
+            <span class="frame"><img src="assets/web/johanna.jpg?v=vio1" width="878" height="900" alt="Johanna." /></span>
+            <span class="frame"><img src="assets/web/joanna.jpg?v=vio1" width="900" height="895" alt="Joanna." /></span>
+            <span class="frame"><img src="assets/web/betty.jpg?v=vio1" width="900" height="887" alt="Liesbeth." /></span>
+            <span class="frame"><img src="assets/web/kenny.jpg?v=vio1" width="900" height="877" alt="Kenny." /></span>
           </div>
 
           <dl class="facts">
@@ -99,11 +100,11 @@
         </p>
         <ul class="stay">
           <li class="stay__lead" data-i18n="sleep-camp">In je eigen tent of camper kan op de locatie zelf.</li>
-          <li>Hotel Butler</li>
-          <li>Domein Polderwind</li>
-          <li>B&amp;B ’t Mirakel</li>
-          <li>B&amp;B Otentik</li>
-          <li>Hoeve De Hemel</li>
+          <li><a href="https://www.hotelbutler.be/" target="_blank" rel="noopener"><span>Hotel Butler</span><span class="stay__arrow" aria-hidden="true">↗</span><span class="sr-only" data-i18n="newtab">opent in een nieuw tabblad</span></a></li>
+          <li><a href="https://www.domeinpolderwind.be/" target="_blank" rel="noopener"><span>Domein Polderwind</span><span class="stay__arrow" aria-hidden="true">↗</span><span class="sr-only" data-i18n="newtab">opent in een nieuw tabblad</span></a></li>
+          <li><a href="https://www.brugseommeland.be/nl/t-mirakel" target="_blank" rel="noopener"><span>B&amp;B ’t Mirakel</span><span class="stay__arrow" aria-hidden="true">↗</span><span class="sr-only" data-i18n="newtab">opent in een nieuw tabblad</span></a></li>
+          <li><a href="https://otentik.be/" target="_blank" rel="noopener"><span>B&amp;B Otentik</span><span class="stay__arrow" aria-hidden="true">↗</span><span class="sr-only" data-i18n="newtab">opent in een nieuw tabblad</span></a></li>
+          <li><a href="https://hoevedehemel.be/nl/charmehotel/" target="_blank" rel="noopener"><span>Hoeve De Hemel</span><span class="stay__arrow" aria-hidden="true">↗</span><span class="sr-only" data-i18n="newtab">opent in een nieuw tabblad</span></a></li>
         </ul>
       </div>
       <div class="tkt__stub" aria-hidden="true">
@@ -119,7 +120,7 @@
 
         <div class="accounts">
           <article class="account">
-            <img src="assets/web/jojos-1.jpg?v=vio1" width="723" height="900" alt="Johanna en Joanna." loading="lazy" />
+            <span class="frame"><img src="assets/web/jojos-1.jpg?v=vio1" width="723" height="900" alt="Johanna en Joanna." loading="lazy" /></span>
             <div>
               <h3>Jojo’s</h3>
               <p class="iban" data-account="jojos">BE00 0000 0000 0000</p>
@@ -127,7 +128,7 @@
             </div>
           </article>
           <article class="account">
-            <img src="assets/web/benny-2.jpg?v=vio1" width="760" height="900" alt="Liesbeth en Kenny." loading="lazy" />
+            <span class="frame"><img src="assets/web/benny-2.jpg?v=vio1" width="760" height="900" alt="Liesbeth en Kenny." loading="lazy" /></span>
             <div>
               <h3>Benny</h3>
               <p class="iban" data-account="benny">BE00 0000 0000 0000</p>
@@ -164,11 +165,13 @@
     <section id="totziens" class="tkt tkt--ink">
       <div class="tkt__main">
         <h2 class="tkt__title" data-i18n="close-title">Double the love. Double the party!</h2>
-        <p class="tkt__lead" data-i18n="close-line">See you on the dancefloor.</p>
-        <p class="signoff">
-          <span>Johanna &amp; Joanna</span>
-          <span>Liesbeth &amp; Kenny</span>
-        </p>
+        <footer class="tkt__closing">
+          <p class="tkt__lead" data-i18n="close-line">See you on the dancefloor.</p>
+          <p class="signoff">
+            <span>Johanna &amp; Joanna</span>
+            <span>Liesbeth &amp; Kenny</span>
+          </p>
+        </footer>
       </div>
       <div class="tkt__stub" aria-hidden="true">
         <span class="tkt__code"><span>Benny &amp; Jojo’s</span><span>28.08.2027</span></span>
@@ -178,7 +181,7 @@
   </main>
 
   <script src="js/config.js"></script>
-  <script src="js/main.js?v=tex9"></script>
+  <script src="js/main.js?v=pol1"></script>
 </body>
 
 </html>
