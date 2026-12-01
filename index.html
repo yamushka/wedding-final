@@ -11,9 +11,9 @@
   <meta name="theme-color" content="#171317" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="preload" href="css/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="preload" href="css/fonts/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
-  <link rel="stylesheet" href="css/site.css?v=vio3" />
+  <link rel="preload" href="css/fonts/BricolageGrotesque-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/SpaceGrotesk-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/site.css?v=tex11" />
 </head>
 
 <body class="page page-gate">
@@ -28,15 +28,25 @@
   <main class="gate">
     <article class="tkt tkt--entry">
       <figure class="tkt__stub tkt__stub--photo">
-        <img
-          src="assets/web/together.jpg?v=vio1"
-          srcset="assets/web/together-sm.jpg?v=vio1 720w, assets/web/together.jpg?v=vio1 1200w"
-          sizes="(max-width: 760px) 16rem, 15rem"
-          width="1200"
-          height="2411"
-          alt="Johanna, Joanna, Liesbeth en Kenny."
-          data-i18n-alt="strip"
-        />
+        <div class="photo">
+          <img
+            src="assets/web/together-1.jpg?v=tex9"
+            srcset="assets/web/together-1-sm.jpg?v=tex9 560w, assets/web/together-1.jpg?v=tex9 1000w"
+            sizes="(max-width: 760px) 14rem, 16rem"
+            width="1000"
+            height="1005"
+            alt="Johanna, Joanna, Liesbeth en Kenny."
+            data-i18n-alt="strip"
+          />
+          <img
+            src="assets/web/together-2.jpg?v=tex9"
+            srcset="assets/web/together-2-sm.jpg?v=tex9 560w, assets/web/together-2.jpg?v=tex9 1000w"
+            sizes="(max-width: 760px) 14rem, 16rem"
+            width="1000"
+            height="999"
+            alt=""
+          />
+        </div>
         <figcaption class="tkt__code">
           <span>Benny &amp; Jojo’s</span>
           <span>28.08.2027</span>
@@ -45,7 +55,10 @@
 
       <div class="tkt__main">
         <p class="tkt__label" data-i18n="tagline">Less tradition. More celebration.</p>
-        <h1 class="tkt__title" data-i18n="welcome">Welcome to our weddingfestival!</h1>
+        <h1 class="headline">
+          <span class="headline__small">Welcome to our</span>
+          <span class="headline__big">weddingfestival!</span>
+        </h1>
         <p class="tkt__lead" data-i18n="pitch">Vier mensen, twee liefdesverhalen en één dansvloer.</p>
         <p class="tkt__punch" data-i18n="headliner">Love is the headliner.</p>
         <p class="tkt__text">
@@ -72,7 +85,7 @@
     </article>
   </main>
 
-  <script src="js/main.js"></script>
+  <script src="js/main.js?v=tex9"></script>
 </body>
 
 </html>

@@ -258,6 +258,29 @@
     });
   });
 
+  var tickets = document.querySelectorAll(".deck > .tkt");
+  if (tickets.length) {
+    if (reduce || !("IntersectionObserver" in window)) {
+      tickets.forEach(function (el) {
+        el.classList.add("is-in");
+      });
+    } else {
+      var io = new IntersectionObserver(
+        function (entries) {
+          entries.forEach(function (entry) {
+            if (!entry.isIntersecting) return;
+            entry.target.classList.add("is-in");
+            io.unobserve(entry.target);
+          });
+        },
+        { rootMargin: "0px 0px -8% 0px" }
+      );
+      tickets.forEach(function (el) {
+        io.observe(el);
+      });
+    }
+  }
+
   var festival = window.FESTIVAL;
   if (!festival) return;
 
