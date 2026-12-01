@@ -1,20 +1,23 @@
-/* JOJO'S & BENNY — practical links live here.
-   The same URLs are on the links in festival.html, so the page
-   still works if JavaScript is off. Change both together. */
+/* Benny & Jojo’s — practical links.
+   Keep form URL in sync with festival.html. */
 
 window.FESTIVAL = {
   formUrl:
     "https://docs.google.com/forms/d/e/1FAIpQLSfX2fwqWwdjJVDh3Qe2j4MEpJ_VK_m2BlBZePp1fRyAJiT-Wg/viewform",
 
-  /* IBAN per koppel. Leeg laten tot de nummers er zijn. */
   accounts: {
     jojos: "",
     benny: "",
   },
-  mapsUrl:
-    "https://www.google.com/maps/search/?api=1&query=Pottemaecker%2C%20Loweg%202%2C%208377%20Meetkerke",
 
-  /* Leave this empty until the program is confirmed.
-     Each item: { time: "16:00", name: "Opening", note: "optional" } */
-  lineup: [],
+  lineup: [
+    { time: "15:30", name: "Bubbles & bites" },
+    {
+      time: "17:00",
+      name: "Dinner & dance",
+      note: "De Mess · Aces & Guy en Ikke",
+    },
+    { time: "20:30", name: "Music & more", note: "Lize Aku live" },
+    { time: "22:00", name: "Cream & cake", note: "DJ Bedith" },
+  ],
 };

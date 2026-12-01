@@ -4,97 +4,70 @@
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-  <title>BENNY &amp; JOJO'S — weddingfestival 2027</title>
+  <title>Benny &amp; Jojo’s — weddingfestival 2027</title>
   <meta name="description"
     content="Less tradition. More celebration. Welcome to our weddingfestival! 28 augustus 2027." />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#050505" />
+  <meta name="theme-color" content="#171317" />
   <meta name="apple-mobile-web-app-capable" content="yes" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link
-    rel="preload"
-    href="css/fonts/Syne-Variable.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin
-  />
-  <link
-    rel="preload"
-    href="css/fonts/Onest-Variable.woff2"
-    as="font"
-    type="font/woff2"
-    crossorigin
-  />
-  <link rel="stylesheet" href="css/site.css?v=pass60" />
+  <link rel="preload" href="css/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/site.css?v=vio3" />
 </head>
 
-<body class="enter horst">
+<body class="page page-gate">
   <div class="wash" aria-hidden="true"></div>
-  <a class="skip" href="#binnen" data-i18n="skip-in">Naar de ingang</a>
+  <a class="skip" href="#claim" data-i18n="skip-in">Naar de ingang</a>
 
-  <div class="langs floating" role="group" data-i18n-label="lang" aria-label="Taal">
+  <div class="langs langs--float" role="group" data-i18n-label="lang" aria-label="Taal">
     <button type="button" data-lang="nl" aria-pressed="true">NL</button>
     <button type="button" data-lang="pl">PL</button>
   </div>
 
   <main class="gate">
-    <article class="pass board board-gate gate-wow">
-      <div class="pass__face board-face">
-        <div class="pass__grain board-grain" aria-hidden="true"></div>
-        <span class="pass__notch pass__notch--left" aria-hidden="true"></span>
-        <span class="pass__notch pass__notch--right" aria-hidden="true"></span>
+    <article class="tkt tkt--entry">
+      <figure class="tkt__stub tkt__stub--photo">
+        <img
+          src="assets/web/together.jpg?v=vio1"
+          srcset="assets/web/together-sm.jpg?v=vio1 720w, assets/web/together.jpg?v=vio1 1200w"
+          sizes="(max-width: 760px) 16rem, 15rem"
+          width="1200"
+          height="2411"
+          alt="Johanna, Joanna, Liesbeth en Kenny."
+          data-i18n-alt="strip"
+        />
+        <figcaption class="tkt__code">
+          <span>Benny &amp; Jojo’s</span>
+          <span>28.08.2027</span>
+        </figcaption>
+      </figure>
 
-        <div class="pass__layout">
-          <aside class="pass__stub">
-            <figure class="pass__photo">
-              <div class="pass__print">
-                <img class="pass__img" src="assets/web/strip.jpg?v=3"
-                  srcset="assets/web/strip-sm.jpg?v=3 640w, assets/web/strip.jpg?v=3 1000w"
-                  sizes="(max-width: 700px) 0px, 170px" width="1000" height="3006"
-                  alt="Fotostrip van Johanna, Joanna, Liesbeth en Kenny." data-i18n-alt="strip" />
-              </div>
-              <div class="pass__frames" aria-hidden="true">
-                <span class="pass__frame pass__frame--1"></span>
-                <span class="pass__frame pass__frame--2"></span>
-                <span class="pass__frame pass__frame--3"></span>
-              </div>
-            </figure>
-          </aside>
+      <div class="tkt__main">
+        <p class="tkt__label" data-i18n="tagline">Less tradition. More celebration.</p>
+        <h1 class="tkt__title" data-i18n="welcome">Welcome to our weddingfestival!</h1>
+        <p class="tkt__lead" data-i18n="pitch">Vier mensen, twee liefdesverhalen en één dansvloer.</p>
+        <p class="tkt__punch" data-i18n="headliner">Love is the headliner.</p>
+        <p class="tkt__text">
+          <strong data-i18n="guestlist">En jij? Jij staat op onze guestlist!</strong>
+          <span data-i18n="moments-a">De schoonste momenten beleef je samen.</span>
+          <span data-i18n="moments-b">Een éénmalige editie die je niet wil missen!</span>
+        </p>
 
-          <div class="pass__perf" aria-hidden="true"></div>
-
-          <div class="pass__body">
-            <p class="pass__tag" data-i18n="tagline">Less tradition. More celebration.</p>
-            <h1 class="pass__title" data-i18n="welcome">Welcome to our weddingfestival!</h1>
-            <p class="pass__pitch" data-i18n="pitch">Vier mensen, twee liefdesverhalen en één dansvloer.</p>
-            <p class="pass__punch" data-i18n="headliner">Love is the headliner.</p>
-            <p class="pass__guest" data-i18n="guestlist">En jij? Jij staat op onze guestlist!</p>
-            <p class="pass__note">
-              <span class="pass__note-line" data-i18n="moments-a">De schoonste momenten beleef je samen.</span>
-              <span class="pass__note-line" data-i18n="moments-b">Een éénmalige editie die je niet wil missen!</span>
-            </p>
-
-            <footer class="pass__footer">
-              <p class="pass__sign">
-                <span class="pass__sign-line pass__sign-line--love" data-i18n="love">Lots of love,</span>
-                <span class="pass__sign-line">Johanna &amp; Joanna</span>
-                <span class="pass__sign-line">Liesbeth &amp; Kenny</span>
-              </p>
-              <div class="pass__action">
-                <p class="pass__ask" data-i18n="are-you-in">Are you in?</p>
-                <a class="pass__cta" id="binnen" href="festival.html" data-enter data-i18n="enter">
-                  Claim your ticket
-                </a>
-              </div>
-            </footer>
+        <footer class="tkt__foot">
+          <p class="tkt__sign">
+            <span data-i18n="love">Lots of love,</span>
+            <span>Johanna &amp; Joanna</span>
+            <span>Liesbeth &amp; Kenny</span>
+          </p>
+          <div class="tkt__action">
+            <p class="tkt__ask" data-i18n="are-you-in">Are you in?</p>
+            <a class="btn" id="claim" href="festival.html" data-enter>
+              <span data-i18n="enter">Claim your ticket</span>
+              <span class="btn__arrow" aria-hidden="true">→</span>
+            </a>
           </div>
-
-          <div class="pass__perf pass__perf--end" aria-hidden="true"></div>
-
-          <aside class="pass__code" aria-hidden="true">
-            <div class="pass__barcode" role="presentation"></div>
-          </aside>
-        </div>
+        </footer>
       </div>
     </article>
   </main>

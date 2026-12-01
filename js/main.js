@@ -6,37 +6,42 @@
       lang: "Taal",
       "skip-in": "Naar de ingang",
       skip: "Naar de inhoud",
-      ticket: "Ticket",
-      "pass-title": "All access",
+      "fest-title": "Weddingfestival",
       tagline: "Less tradition. More celebration.",
       welcome: "Welcome to our weddingfestival!",
-      "welcome-lead": "Welcome",
-      "welcome-rest": "to our weddingfestival!",
       pitch: "Vier mensen, twee liefdesverhalen en één dansvloer.",
       headliner: "Love is the headliner.",
       guestlist: "En jij? Jij staat op onze guestlist!",
-      moments:
-        "De schoonste momenten beleef je samen. Een éénmalige editie die je niet wil missen!",
       "moments-a": "De schoonste momenten beleef je samen.",
       "moments-b": "Een éénmalige editie die je niet wil missen!",
       "are-you-in": "Are you in?",
       love: "Lots of love,",
       enter: "Claim your ticket",
-      "date-label": "Datum",
+      "date-label": "Date",
       date: "Zaterdag 28.08.2027",
-      "time-label": "Tijdstip",
+      "time-label": "Time",
       time: "Welkom vanaf 15:30 uur",
-      "place-label": "Locatie",
+      "place-label": "Location",
+      "dress-label": "Dresscode",
+      dress: "A touch of festival",
+      "lineup-title": "Line-up",
       soon: "De uren volgen.",
+      "sleep-title": "Sleep & recover",
+      "sleep-lead":
+        "Van de eerste kus tot de laatste dansplaat. We willen je er graag bij.",
+      "sleep-copy":
+        "Geen zin om na ons festival nog ver naar huis te rijden? Groot gelijk.",
+      "sleep-camp": "In je eigen tent of camper kan op de locatie zelf.",
       "gift-title": "Cadeautip",
-      gift: "Een centje voor het koppel van wie je de uitnodiging kreeg.",
-      signup:
-        "Iedereen die komt vult het formulier apart in. Ook wanneer jullie als koppel uitgenodigd zijn, vult elk van jullie de eigen form in.",
+      "gift-punch": "Two couples. One mainstage.",
+      gift: "Drop your present on Benny & Jojo’s.",
+      "signup-title": "Don’t forget to sign up!",
+      signup: "Graag elk apart jouw voorkeurswensen doorgeven.",
       confirm: "Bevestig je aanwezigheid",
       newtab: "opent in een nieuw tabblad",
-      strip: "Fotostrip van Johanna, Joanna, Liesbeth en Kenny.",
-      booth: "Fotostrip: druk om het volgende frame te bekijken",
-      "booth-hint": "Druk op de strip",
+      "close-title": "Double the love. Double the party!",
+      "close-line": "See you on the dancefloor.",
+      strip: "Johanna, Joanna, Liesbeth en Kenny.",
       copy: "Kopieer IBAN",
       copied: "Gekopieerd",
       "count-label": "Nog",
@@ -50,37 +55,42 @@
       lang: "Język",
       "skip-in": "Do wejścia",
       skip: "Do treści",
-      ticket: "Bilet",
-      "pass-title": "All access",
+      "fest-title": "Weddingfestival",
       tagline: "Less tradition. More celebration.",
       welcome: "Welcome to our weddingfestival!",
-      "welcome-lead": "Welcome",
-      "welcome-rest": "to our weddingfestival!",
       pitch: "Cztery osoby, dwie historie miłosne i jeden parkiet.",
       headliner: "Love is the headliner.",
       guestlist: "A Ty? Jesteś na naszej guestliście!",
-      moments:
-        "Najpiękniejsze chwile przeżywa się razem. Jednorazowa edycja, której nie chcesz przegapić!",
       "moments-a": "Najpiękniejsze chwile przeżywa się razem.",
       "moments-b": "Jednorazowa edycja, której nie chcesz przegapić!",
       "are-you-in": "Are you in?",
       love: "Lots of love,",
       enter: "Claim your ticket",
-      "date-label": "Data",
+      "date-label": "Date",
       date: "Sobota 28.08.2027",
-      "time-label": "Godzina",
+      "time-label": "Time",
       time: "Zapraszamy od 15:30",
-      "place-label": "Miejsce",
+      "place-label": "Location",
+      "dress-label": "Dresscode",
+      dress: "A touch of festival",
+      "lineup-title": "Line-up",
       soon: "Godziny wkrótce.",
+      "sleep-title": "Sleep & recover",
+      "sleep-lead":
+        "Od pierwszego pocałunku do ostatniego kawałka. Chcemy Cię tam mieć.",
+      "sleep-copy":
+        "Nie chce Wam się jechać daleko po naszym festiwalu? Dobrze myślicie.",
+      "sleep-camp": "Własny namiot lub camper na miejscu.",
       "gift-title": "Prezent",
-      gift: "Drobna kwota dla pary, od której dostaliście zaproszenie.",
-      signup:
-        "Każdy, kto przychodzi, wypełnia formularz osobno. Nawet jeśli zaproszenie jest dla pary, każda osoba wypełnia własny formularz.",
+      "gift-punch": "Two couples. One mainstage.",
+      gift: "Drop your present on Benny & Jojo’s.",
+      "signup-title": "Don’t forget to sign up!",
+      signup: "Prosimy, żeby każda osoba osobno podała swoje preferencje.",
       confirm: "Potwierdź obecność",
       newtab: "otwiera się w nowej karcie",
-      strip: "Fotopasek Johanny, Joanny, Liesbeth i Kenny'ego.",
-      booth: "Fotopasek: naciśnij, by zobaczyć kolejną klatkę",
-      "booth-hint": "Naciśnij pasek",
+      "close-title": "Double the love. Double the party!",
+      "close-line": "See you on the dancefloor.",
+      strip: "Johanna, Joanna, Liesbeth i Kenny.",
       copy: "Kopiuj IBAN",
       copied: "Skopiowano",
       "count-label": "Jeszcze",
@@ -141,7 +151,7 @@
     document.querySelectorAll("[data-enter]").forEach(function (link) {
       link.setAttribute("href", "festival.html" + q);
     });
-    document.querySelectorAll("a.mark").forEach(function (link) {
+    document.querySelectorAll("a.brand").forEach(function (link) {
       link.setAttribute("href", "index.html" + q);
     });
     paintCountdown();
@@ -178,14 +188,7 @@
       document.body.classList.add("is-leaving");
       window.setTimeout(function () {
         window.location.href = link.href;
-      }, 560);
-    });
-  });
-
-  document.querySelectorAll("[data-booth]").forEach(function (booth) {
-    booth.addEventListener("click", function () {
-      var frame = (Number(booth.getAttribute("data-frame")) + 1) % 3;
-      booth.setAttribute("data-frame", String(frame));
+      }, 480);
     });
   });
 
@@ -254,26 +257,6 @@
       }
     });
   });
-
-  if (!reduce && "IntersectionObserver" in window) {
-    document.querySelectorAll(".stamps").forEach(function (el) {
-      el.classList.add("is-waiting");
-    });
-    var watcher = new IntersectionObserver(
-      function (entries) {
-        entries.forEach(function (entry) {
-          if (!entry.isIntersecting) return;
-          entry.target.classList.add("is-in");
-          entry.target.classList.remove("is-waiting");
-          watcher.unobserve(entry.target);
-        });
-      },
-      { threshold: 0.18, rootMargin: "0px 0px -8% 0px" }
-    );
-    document.querySelectorAll(".is-waiting").forEach(function (el) {
-      watcher.observe(el);
-    });
-  }
 
   var festival = window.FESTIVAL;
   if (!festival) return;

@@ -3,14 +3,16 @@
 
 <head>
   <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>JOJO'S &amp; BENNY — 28 augustus 2027</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+  <title>Benny &amp; Jojo’s — 28 augustus 2027</title>
   <meta name="description"
     content="Elk apart, samen één feest. Zaterdag 28 augustus 2027, welkom vanaf 15.30 uur, Pottemaecker in Meetkerke." />
   <meta name="robots" content="noindex" />
-  <meta name="theme-color" content="#050505" />
+  <meta name="theme-color" content="#171317" />
   <link rel="icon" href="favicon.svg" type="image/svg+xml" />
-  <link rel="stylesheet" href="css/site.css?v=pass60" />
+  <link rel="preload" href="css/fonts/Archivo-Variable.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="preload" href="css/fonts/IBMPlexMono-Medium.woff2" as="font" type="font/woff2" crossorigin />
+  <link rel="stylesheet" href="css/site.css?v=vio3" />
   <script>
     try {
       if (
@@ -24,194 +26,156 @@
   </script>
 </head>
 
-<body class="fest horst">
+<body class="page page-fest">
   <div class="wash" aria-hidden="true"></div>
   <a class="skip" href="#praktisch" data-i18n="skip">Naar de inhoud</a>
 
-  <header class="top">
-    <a class="mark" href="index.html">Jojo's &amp; Benny</a>
-    <div class="top-side">
-      <div class="langs" role="group" data-i18n-label="lang" aria-label="Taal">
-        <button type="button" data-lang="nl" aria-pressed="true">NL</button>
-        <button type="button" data-lang="pl">PL</button>
-      </div>
-      <p class="held">28.08.2027</p>
+  <header class="site-header">
+    <a class="brand" href="index.html">Benny &amp; Jojo’s</a>
+    <div class="langs" role="group" data-i18n-label="lang" aria-label="Taal">
+      <button type="button" data-lang="nl" aria-pressed="true">NL</button>
+      <button type="button" data-lang="pl">PL</button>
     </div>
   </header>
 
   <main class="deck">
-    <section id="praktisch" class="board board-a neon-magenta">
-      <div class="board-scallop top" aria-hidden="true"></div>
-      <div class="board-face">
-        <div class="board-grain" aria-hidden="true"></div>
-        <div class="neon-bloom" aria-hidden="true"></div>
-        <span class="notch left" aria-hidden="true"></span>
-        <span class="notch right" aria-hidden="true"></span>
+    <section id="praktisch" class="tkt tkt--mint">
+      <div class="tkt__main">
+        <h1 class="tkt__title tkt__title--xl" data-i18n="fest-title">Weddingfestival</h1>
+        <p class="tkt__lead" data-i18n="gift-punch">Two couples. One mainstage.</p>
 
-        <header class="board-head">
-          <p class="board-mark neon-tag">J&amp;B</p>
-          <p class="board-serial neon-serial">02 · All access</p>
-        </header>
-
-        <h2 data-i18n="pass-title">All access</h2>
-
-        <div class="quad stamps">
-          <img src="assets/web/johanna.jpg" width="900" height="923" alt="Johanna." />
-          <img src="assets/web/joanna.jpg" width="900" height="895" alt="Joanna." />
-          <img src="assets/web/liesbeth.jpg" width="900" height="887" alt="Liesbeth." />
-          <img src="assets/web/kenny.jpg" width="900" height="877" alt="Kenny." />
-        </div>
-
-        <dl class="board-meta compact">
-          <div>
-            <dt data-i18n="date-label">Datum</dt>
-            <dd data-i18n="date">Zaterdag 28.08.2027</dd>
+        <div class="tkt__split">
+          <div class="portraits">
+            <img src="assets/web/johanna.jpg?v=vio1" width="878" height="900" alt="Johanna." />
+            <img src="assets/web/joanna.jpg?v=vio1" width="900" height="895" alt="Joanna." />
+            <img src="assets/web/betty.jpg?v=vio1" width="900" height="887" alt="Liesbeth." />
+            <img src="assets/web/kenny.jpg?v=vio1" width="900" height="877" alt="Kenny." />
           </div>
-          <div>
-            <dt data-i18n="time-label">Tijdstip</dt>
-            <dd data-i18n="time">Welkom vanaf 15:30 uur</dd>
-          </div>
-          <div>
-            <dt data-i18n="place-label">Locatie</dt>
-            <dd>Pottemaecker, Meetkerke</dd>
-          </div>
-          <div>
-            <dt>Cabin</dt>
-            <dd>A touch of festival</dd>
-          </div>
-        </dl>
 
-        <div class="clock" data-countdown aria-live="polite"></div>
-
-        <div class="board-foot">
-          <div class="board-hcode" aria-hidden="true"><span class="bars"></span></div>
-          <span class="board-glyph" aria-hidden="true"></span>
+          <dl class="facts">
+            <div>
+              <dt data-i18n="date-label">Date</dt>
+              <dd data-i18n="date">Zaterdag 28.08.2027</dd>
+            </div>
+            <div>
+              <dt data-i18n="time-label">Time</dt>
+              <dd data-i18n="time">Welkom vanaf 15:30 uur</dd>
+            </div>
+            <div>
+              <dt data-i18n="place-label">Location</dt>
+              <dd>Pottemaecker, Meetkerke</dd>
+            </div>
+            <div>
+              <dt data-i18n="dress-label">Dresscode</dt>
+              <dd data-i18n="dress">A touch of festival</dd>
+            </div>
+          </dl>
         </div>
       </div>
-      <div class="board-scallop bottom" aria-hidden="true"></div>
+      <aside class="tkt__stub" aria-label="Countdown">
+        <div class="countdown" data-countdown aria-live="polite"></div>
+      </aside>
     </section>
 
-    <section id="programma" class="board board-b neon-acid" data-lineup-section>
-      <div class="board-scallop top" aria-hidden="true"></div>
-      <div class="board-face">
-        <div class="board-grain" aria-hidden="true"></div>
-        <div class="neon-bloom" aria-hidden="true"></div>
-        <span class="notch left" aria-hidden="true"></span>
-        <span class="notch right" aria-hidden="true"></span>
-
-        <header class="board-head">
-          <p class="board-mark ghost neon-tag">Stage</p>
-          <p class="board-serial neon-serial">03 · Line-up</p>
-        </header>
-
-        <h2>Line-up</h2>
-        <p class="soon" data-lineup-empty data-i18n="soon">De uren volgen.</p>
-        <div class="acts" data-lineup></div>
-
-        <div class="quad stamps">
-          <img class="face" src="assets/web/jojos-a.jpg" width="883" height="1100" alt="" loading="lazy" />
-          <img class="face" src="assets/web/benny-a.jpg" width="929" height="1100" alt="" loading="lazy" />
-          <img class="face" src="assets/web/jojos-b.jpg" width="869" height="1100" alt="" loading="lazy" />
-          <img class="face" src="assets/web/benny-c.jpg" width="860" height="1100" alt="" loading="lazy" />
-        </div>
-
-        <div class="board-foot invert">
-          <span class="board-glyph" aria-hidden="true"></span>
-          <div class="board-hcode" aria-hidden="true"><span class="bars"></span></div>
-        </div>
+    <section id="programma" class="tkt tkt--plum" data-lineup-section>
+      <div class="tkt__main">
+        <h2 class="tkt__title" data-i18n="lineup-title">Line-up</h2>
+        <p class="soon" data-lineup-empty hidden data-i18n="soon">De uren volgen.</p>
+        <div class="lineup" data-lineup></div>
       </div>
-      <div class="board-scallop bottom" aria-hidden="true"></div>
+      <div class="tkt__stub" aria-hidden="true">
+        <span class="tkt__code"><span>Mainstage</span><span>28.08.2027</span></span>
+        <span class="barcode"></span>
+      </div>
     </section>
 
-    <section id="cadeau" class="board board-c neon-orange">
-      <div class="board-scallop top" aria-hidden="true"></div>
-      <div class="board-face">
-        <div class="board-grain" aria-hidden="true"></div>
-        <div class="neon-bloom" aria-hidden="true"></div>
-        <span class="notch left" aria-hidden="true"></span>
-        <span class="notch right" aria-hidden="true"></span>
+    <section id="slapen" class="tkt tkt--aqua">
+      <div class="tkt__main">
+        <h2 class="tkt__title" data-i18n="sleep-title">Sleep &amp; recover</h2>
+        <p class="tkt__text">
+          <span data-i18n="sleep-lead">Van de eerste kus tot de laatste dansplaat. We willen je er graag bij.</span>
+          <span data-i18n="sleep-copy">Geen zin om na ons festival nog ver naar huis te rijden? Groot gelijk.</span>
+        </p>
+        <ul class="stay">
+          <li class="stay__lead" data-i18n="sleep-camp">In je eigen tent of camper kan op de locatie zelf.</li>
+          <li>Hotel Butler</li>
+          <li>Domein Polderwind</li>
+          <li>B&amp;B ’t Mirakel</li>
+          <li>B&amp;B Otentik</li>
+          <li>Hoeve De Hemel</li>
+        </ul>
+      </div>
+      <div class="tkt__stub" aria-hidden="true">
+        <span class="tkt__code"><span>Overnight</span><span>28 → 29.08</span></span>
+        <span class="barcode"></span>
+      </div>
+    </section>
 
-        <header class="board-head">
-          <p class="board-mark neon-tag">Tip</p>
-          <p class="board-serial neon-serial">04 · Tip jar</p>
-        </header>
-
-        <h2 data-i18n="gift-title">Cadeautip</h2>
-        <p class="tip" data-i18n="gift">Een centje voor het koppel van wie je de uitnodiging kreeg.</p>
-
-        <div class="quad stamps">
-          <img class="face" src="assets/web/jojos-c.jpg" width="871" height="1100" alt="Johanna en Joanna."
-            loading="lazy" />
-          <img class="face" src="assets/web/benny-b.jpg" width="856" height="1100" alt="Liesbeth en Kenny."
-            loading="lazy" />
-          <img src="assets/web/johanna.jpg" width="900" height="923" alt="" loading="lazy" />
-          <img src="assets/web/kenny.jpg" width="900" height="877" alt="" loading="lazy" />
-        </div>
+    <section id="cadeau" class="tkt tkt--berry">
+      <div class="tkt__main">
+        <h2 class="tkt__title" data-i18n="gift-title">Cadeautip</h2>
+        <p class="tkt__lead" data-i18n="gift">Drop your present on Benny &amp; Jojo’s.</p>
 
         <div class="accounts">
-          <article>
-            <h3>Jojo's</h3>
-            <p>Johanna &amp; Joanna</p>
-            <p class="iban" data-account="jojos">BE00 0000 0000 0000</p>
-            <button type="button" class="copy" data-copy="jojos" data-i18n="copy">Kopieer IBAN</button>
+          <article class="account">
+            <img src="assets/web/jojos-1.jpg?v=vio1" width="723" height="900" alt="Johanna en Joanna." loading="lazy" />
+            <div>
+              <h3>Jojo’s</h3>
+              <p class="iban" data-account="jojos">BE00 0000 0000 0000</p>
+              <button type="button" class="btn-text" data-copy="jojos" data-i18n="copy">Kopieer IBAN</button>
+            </div>
           </article>
-          <article>
-            <h3>Benny</h3>
-            <p>Liesbeth &amp; Kenny</p>
-            <p class="iban" data-account="benny">BE00 0000 0000 0000</p>
-            <button type="button" class="copy" data-copy="benny" data-i18n="copy">Kopieer IBAN</button>
+          <article class="account">
+            <img src="assets/web/benny-2.jpg?v=vio1" width="760" height="900" alt="Liesbeth en Kenny." loading="lazy" />
+            <div>
+              <h3>Benny</h3>
+              <p class="iban" data-account="benny">BE00 0000 0000 0000</p>
+              <button type="button" class="btn-text" data-copy="benny" data-i18n="copy">Kopieer IBAN</button>
+            </div>
           </article>
-        </div>
-
-        <div class="board-foot">
-          <div class="board-hcode" aria-hidden="true"><span class="bars"></span></div>
-          <span class="code-id light">0480827</span>
         </div>
       </div>
-      <div class="board-scallop bottom" aria-hidden="true"></div>
+      <div class="tkt__stub" aria-hidden="true">
+        <span class="tkt__code"><span>Two couples</span><span>One mainstage</span></span>
+        <span class="barcode"></span>
+      </div>
     </section>
 
-    <section id="aanwezig" class="board board-d neon-violet">
-      <div class="board-scallop top" aria-hidden="true"></div>
-      <div class="board-face">
-        <div class="board-grain" aria-hidden="true"></div>
-        <div class="neon-bloom" aria-hidden="true"></div>
-        <span class="notch left" aria-hidden="true"></span>
-        <span class="notch right" aria-hidden="true"></span>
-
-        <header class="board-head">
-          <p class="board-mark neon-tag">In</p>
-          <p class="board-serial neon-serial">05 · Rsvp</p>
-        </header>
-
-        <h2>Don’t forget to sign up!</h2>
-        <p data-i18n="signup">
-          Iedereen die komt vult het formulier apart in. Ook wanneer jullie als koppel
-          uitgenodigd zijn, vult elk van jullie de eigen form in.
-        </p>
-
-        <div class="quad stamps">
-          <img class="face" src="assets/web/jojos-b.jpg" width="869" height="1100" alt="Johanna en Joanna."
-            loading="lazy" />
-          <img class="face" src="assets/web/benny-c.jpg" width="860" height="1100" alt="Liesbeth en Kenny."
-            loading="lazy" />
-          <img src="assets/web/joanna.jpg" width="900" height="895" alt="" loading="lazy" />
-          <img src="assets/web/liesbeth.jpg" width="900" height="887" alt="" loading="lazy" />
-        </div>
-
-        <a class="board-cta wide neon-cta" id="form-link"
+    <section id="aanwezig" class="tkt tkt--mint">
+      <div class="tkt__main">
+        <h2 class="tkt__title" data-i18n="signup-title">Don’t forget to sign up!</h2>
+        <p class="tkt__lead" data-i18n="signup">Graag elk apart jouw voorkeurswensen doorgeven.</p>
+        <a
+          class="btn"
+          id="form-link"
           href="https://docs.google.com/forms/d/e/1FAIpQLSfX2fwqWwdjJVDh3Qe2j4MEpJ_VK_m2BlBZePp1fRyAJiT-Wg/viewform"
-          target="_blank" rel="noopener">
+          target="_blank"
+          rel="noopener"
+        >
           <span data-i18n="confirm">Bevestig je aanwezigheid</span>
+          <span class="btn__arrow" aria-hidden="true">↗</span>
           <span class="sr-only" data-i18n="newtab">opent in een nieuw tabblad</span>
         </a>
-
-        <div class="board-foot">
-          <div class="board-hcode" aria-hidden="true"><span class="bars"></span></div>
-          <span class="board-glyph" aria-hidden="true"></span>
-        </div>
       </div>
-      <div class="board-scallop bottom" aria-hidden="true"></div>
+      <div class="tkt__stub" aria-hidden="true">
+        <span class="tkt__code"><span>RSVP</span><span>Admit one</span></span>
+        <span class="barcode"></span>
+      </div>
+    </section>
+
+    <section id="totziens" class="tkt tkt--ink">
+      <div class="tkt__main">
+        <h2 class="tkt__title" data-i18n="close-title">Double the love. Double the party!</h2>
+        <p class="tkt__lead" data-i18n="close-line">See you on the dancefloor.</p>
+        <p class="signoff">
+          <span>Johanna &amp; Joanna</span>
+          <span>Liesbeth &amp; Kenny</span>
+        </p>
+      </div>
+      <div class="tkt__stub" aria-hidden="true">
+        <span class="tkt__code"><span>Benny &amp; Jojo’s</span><span>28.08.2027</span></span>
+        <span class="barcode"></span>
+      </div>
     </section>
   </main>
 
